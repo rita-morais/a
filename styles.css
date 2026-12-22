@@ -1,0 +1,269 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #ffffff;
+  --text: #2d3436;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Background image: pinned at the top-left corner (left 0, top 0), full width and full
+   browser height. When the window is resized it scales from that corner (keeping its
+   proportions) to fill the window; any excess is cut off on the right or at the bottom. */
+.page-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;  /* browser (viewport) height */
+  height: 100dvh; /* same, but also follows mobile address bars; ignored by older browsers */
+  background-image: url("sources/background.jpg"); /* relative to this file: sources/ at the project root */
+  background-repeat: no-repeat;
+  background-position: left 0 top 0;
+  background-size: cover;
+  z-index: -1;
+}
+
+/* Panel (class "panel" in index.html), behind the top menu labels and behind the "who is" / "what is"
+   text: a grey box at 50% opacity that blurs the image behind it (frosted glass), with rounded corners.
+   Only the box is translucent: the text on it stays fully opaque. */
+.panel {
+  padding: 16px 24px;
+  border-radius: 12px;
+  background: rgba(128, 128, 128, 0.5); /* grey (#808080) at 50% opacity */
+  -webkit-backdrop-filter: blur(10px);  /* same as the next line, for Safari before version 18 */
+  backdrop-filter: blur(10px);          /* blurs the image behind the panel */
+}
+
+/* No empty grey box while the menu labels are loading (or if they cannot be loaded) */
+.panel:empty {
+  display: none;
+}
+
+/* Top menu: the language icons and, to their right, the labels on a panel (.panel), centred together
+   at the top of the page (20px from the top), over the image. On narrow windows the panel goes onto a
+   line below the icons (and the labels wrap onto more lines inside it if they still do not fit),
+   always centred. It is in the normal page flow, so the "who is" text below always follows the labels. */
+.top-menu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem 16px; /* 16px between the icons and the panel: with its 24px padding, the first label is
+                        40px (2.5rem) from the icons, as between two labels */
+  padding: 20px 20px 0;
+}
+
+/* Labels, on a panel (class "panel" in index.html, which also gives the padding) */
+.top-menu ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 2.5rem;
+  margin: 0;
+  list-style: none;
+}
+
+.top-menu li {
+  color: #ffffff;
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6); /* keeps the white text readable on light parts of the photo */
+}
+
+/* Labels that are links (app.js: the first shows the "who is" text, the second the "what is" text):
+   same look as the other labels (white, not underlined); underlined on hover and on keyboard focus. */
+.top-menu a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.top-menu a:hover,
+.top-menu a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+/* Language icons, to the left of the labels (index.html #top-menu-languages): buttons that show the
+   page in their language (app.js). Round icons (.language-icon, at the end of this file), here 24px
+   and with the same shadow as the labels, so they stand out on light parts of the photo. */
+.top-menu-languages {
+  display: flex;
+  gap: 10px;
+}
+
+.top-menu-languages button {
+  display: flex; /* no space below the icon (an image in a line of text sits on the text baseline) */
+  padding: 0;
+  border: none;
+  border-radius: 50%; /* the keyboard focus outline follows the round icon */
+  background: none;
+  cursor: pointer;
+}
+
+.top-menu-languages button:focus-visible {
+  outline-offset: 3px; /* keyboard focus outline outside the white ring of the current language */
+}
+
+.top-menu-languages .language-icon {
+  width: 24px;
+  height: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+/* Slightly bigger when the mouse is over it */
+.top-menu-languages button:hover .language-icon {
+  transform: scale(1.15);
+}
+
+/* Icon of the current language (app.js marks its button with aria-current="true"): white ring around it */
+.top-menu-languages button[aria-current="true"] .language-icon {
+  box-shadow: 0 0 0 2px #ffffff, 0 1px 3px 2px rgba(0, 0, 0, 0.6);
+}
+
+/* Text of the clicked label ("who is" or "what is"): 100px below the top menu labels, centred
+   horizontally, in white (same look as the labels), on the same panel as the labels (.panel: grey at
+   50% opacity, blurring the image behind it). The panel is as wide as the text, but stays at least
+   20px from the window edges (longer lines wrap). white-space: pre-line keeps the line breaks of the
+   text file. It starts hidden (hidden attribute in index.html) until one of the first two menu labels
+   is clicked. Do not set "display" here: it would override the hidden attribute. */
+.page-text {
+  width: fit-content;           /* the panel is as wide as the longest line of the text... */
+  max-width: calc(100% - 40px); /* ...but at most the window width minus 20px on each side */
+  margin: 100px auto 0;         /* auto: centred horizontally */
+  text-align: center;
+  white-space: pre-line;
+  color: #ffffff;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+/* Language pop-up (index.html #language-dialog), opened by app.js when the site opens if no language
+   is saved yet: a white box that the browser centres over the page, with the page darkened behind it (::backdrop).
+   Do not set "display" on the dialog: the browser hides it with display: none while it is closed. */
+.language-dialog {
+  width: min(90vw, 360px);
+  padding: 24px;
+  border: none;
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--text);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.language-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+/* Label, dropdown and button one below the other, centred */
+.language-dialog form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: center;
+}
+
+/* The label (its text changes with the selected language) always has room for 2 lines, so the pop-up
+   does not change size and move when the text goes from 1 to 2 lines; a 1-line text is centred vertically. */
+.language-dialog label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.8em; /* 2 lines of line-height 1.4 */
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.language-dialog select,
+.language-dialog form > button {
+  padding: 8px 12px;
+  border-radius: 6px;
+  font: inherit; /* form controls do not use the page font by default */
+}
+
+.language-dialog select {
+  border: 1px solid #b2bec3;
+  background: #ffffff;
+  color: inherit;
+}
+
+/* Save button: the button that is a direct child of the form (not the one inside the dropdown) */
+.language-dialog form > button {
+  border: none;
+  background: var(--text);
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.language-dialog form > button:hover,
+.language-dialog form > button:focus-visible {
+  background: #000000;
+}
+
+/* Customizable dropdown, so that it can show the language icons: browsers that support
+   appearance: base-select (Chrome / Edge 135 or later). Other browsers ignore these rules and
+   show the usual dropdown, with the names only.
+   The list of options (::picker) opens below the dropdown (or above it, if there is no room),
+   at least as wide as the dropdown, with the same border. */
+.language-dialog select,
+.language-dialog select::picker(select) {
+  appearance: base-select;
+}
+
+.language-dialog select::picker(select) {
+  position-try-order: normal; /* below whenever it fits (by default the browser picks the side with more room) */
+  margin: 4px 0;
+  border: 1px solid #b2bec3;
+  border-radius: 6px;
+  background: #ffffff;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Each option of the list, and the selected one shown in the dropdown (selectedcontent):
+   the icon, then the name */
+.language-dialog option,
+.language-dialog selectedcontent {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.language-dialog option {
+  padding: 8px 12px;
+}
+
+.language-dialog option:hover,
+.language-dialog option:focus-visible {
+  background: #dfe6e9;
+}
+
+/* Check mark of the selected option: at the end of the line, not before the icon */
+.language-dialog option::checkmark {
+  order: 1;
+  margin-left: auto;
+}
+
+/* Language icons (sources/icons/<language>.png: round flags on a white square, about 240px):
+   shown at 20px in the language pop-up (24px in the top menu, see .top-menu-languages) and cut into
+   a circle, so the white corners do not show; the thin ring keeps the white parts of a flag visible
+   on the white background of the pop-up. */
+.language-icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
+}

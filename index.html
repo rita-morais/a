@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rita App</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- The texts are in the language chosen in the language pop-up or with the language icons of the
+       top menu (saved in localStorage), or in Portuguese: app.js loads them from
+       sources/<folder>/<language>.js (en, fr, es or pt) and sets the lang attribute of <html> to that language. -->
+
+  <!-- Top menu: the language icons and, to their right, the labels on a panel, centred at the top, styled
+       in styles.css. Panel (class "panel", also used by the text below): a grey box at 50% opacity that
+       blurs the image behind it.
+       Language icons (sources/icons/<language>.png), in the same order as in the language pop-up: each one
+       is a button that saves its language (data-language) and shows the page texts in it, like the button
+       of the pop-up (app.js). The language name, in that language, is the alt of the image (read by screen
+       readers, in the right accent thanks to the lang attribute) and the title of the button (shown when
+       the mouse is over the icon). app.js marks the button of the current language with
+       aria-current="true" (white ring around the icon, in styles.css).
+       The labels, in white, are loaded by app.js from sources/labels/<language>.js (one label per line).
+       The first two labels are links that show a text below: the first the "who is" text
+       (sources/whois/<language>.js), the second the "what is" text (sources/whatis/<language>.js). -->
+  <nav class="top-menu" aria-label="Menu principal">
+    <div id="top-menu-languages" class="top-menu-languages">
+      <button type="button" data-language="en" lang="en" title="English"><img class="language-icon" src="sources/icons/en.png" alt="English"></button>
+      <button type="button" data-language="fr" lang="fr" title="Français"><img class="language-icon" src="sources/icons/fr.png" alt="Français"></button>
+      <button type="button" data-language="es" lang="es" title="Español"><img class="language-icon" src="sources/icons/es.png" alt="Español"></button>
+      <button type="button" data-language="pt" lang="pt" title="Português"><img class="language-icon" src="sources/icons/pt.png" alt="Português"></button>
+    </div>
+    <ul id="top-menu-labels" class="panel"></ul>
+  </nav>
+
+  <!-- Text of the clicked label ("who is" or "what is"): 100px below the top menu labels, centred, on the
+       same panel as the labels (class "panel": grey at 50% opacity, blurring the image behind it),
+       styled in styles.css. app.js puts it here in place of the previous text (its line breaks are kept).
+       It starts hidden (hidden attribute) until one of the first two menu labels is clicked. -->
+  <p id="page-text" class="page-text panel" hidden></p>
+
+  <!-- Language pop-up: opened by app.js when the site opens, but only if no language is saved yet in
+       localStorage (otherwise the page opens directly in the saved language, which can be changed with
+       the language icons of the top menu). Styled in styles.css.
+       Selected at first: the language spoken in the visitor's country (found out by app.js from their
+       IP address); English if it is none of the 4.
+       The dropdown shows each language in that language (lang attribute: read in the right accent),
+       with its icon (sources/icons/<language>.png) next to the name. The icons need a browser with
+       the customizable dropdown (Chrome / Edge 135 or later): the <button> with <selectedcontent>
+       shows the selected option (icon + name). Other browsers show the dropdown with the names only.
+       The label and the button are shown in the language selected in the dropdown: app.js changes
+       their texts (LANGUAGE_DIALOG_TEXTS in app.js); the texts below are the Portuguese ones.
+       The button saves the language chosen in the dropdown in localStorage (key "rita-app-language",
+       value "en", "fr", "es" or "pt"; from then on the site opens in it, without this pop-up), shows the
+       page texts in that language and closes the pop-up (the form has method="dialog"). -->
+  <dialog id="language-dialog" class="language-dialog" aria-labelledby="language-label">
+    <form id="language-form" method="dialog">
+      <label id="language-label" for="language-select">Escolha a língua em que quer ver o site:</label>
+      <select id="language-select" name="language">
+        <button type="button"><selectedcontent></selectedcontent></button>
+        <option value="en" lang="en"><img class="language-icon" src="sources/icons/en.png" alt="">English</option>
+        <option value="fr" lang="fr"><img class="language-icon" src="sources/icons/fr.png" alt="">Français</option>
+        <option value="es" lang="es"><img class="language-icon" src="sources/icons/es.png" alt="">Español</option>
+        <option value="pt" lang="pt" selected><img class="language-icon" src="sources/icons/pt.png" alt="">Português</option>
+      </select>
+      <button id="language-save" type="submit">Guardar</button>
+    </form>
+  </dialog>
+
+  <!-- Background image (sources/background.jpg) anchored at the top-left corner (0, 0), styled in styles.css -->
+  <div id="page-background" class="page-background" aria-hidden="true"></div>
+</body>
+</html>
