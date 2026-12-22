@@ -13,7 +13,7 @@
        sources/<folder>/<language>.js (en, fr, es or pt) and sets the lang attribute of <html> to that language. -->
 
   <!-- Top menu: the language icons and, to their right, the labels on a panel, centred at the top, styled
-       in styles.css. Panel (class "panel", also used by the text below): a grey box at 50% opacity that
+       in styles.css. Panel (class "panel", also used by the text below): a translucent grey box that
        blurs the image behind it.
        Language icons (sources/icons/<language>.png), in the same order as in the language pop-up: each one
        is a button that saves its language (data-language) and shows the page texts in it, like the button
@@ -35,8 +35,9 @@
   </nav>
 
   <!-- Text of the clicked label ("who is" or "what is"): 100px below the top menu labels, centred, on the
-       same panel as the labels (class "panel": grey at 50% opacity, blurring the image behind it),
+       same panel as the labels (class "panel": translucent grey, blurring the image behind it),
        styled in styles.css. app.js puts it here in place of the previous text (its line breaks are kept).
+       A text taller than the window makes the page scroll, over the background image (which stays fixed).
        It starts hidden (hidden attribute) until one of the first two menu labels is clicked. -->
   <p id="page-text" class="page-text panel" hidden></p>
 
@@ -68,7 +69,8 @@
     </form>
   </dialog>
 
-  <!-- Background image (sources/background.jpg) anchored at the top-left corner (0, 0), styled in styles.css -->
+  <!-- Background image (sources/background.jpg): fixed in the window and anchored at its top-left corner
+       (0, 0), so it always fills the window, also while a long text is scrolled; styled in styles.css -->
   <div id="page-background" class="page-background" aria-hidden="true"></div>
 </body>
 </html>

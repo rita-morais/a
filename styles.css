@@ -16,16 +16,18 @@ body {
   color: var(--text);
 }
 
-/* Background image: pinned at the top-left corner (left 0, top 0), full width and full
-   browser height. When the window is resized it scales from that corner (keeping its
-   proportions) to fill the window; any excess is cut off on the right or at the bottom. */
+/* Background image: fixed in the window, so it always fills it, also while a long text is scrolled
+   (the texts scroll over the image, which does not move). Pinned at the top-left corner (left 0, top 0),
+   full width and full browser height. When the window is resized it scales from that corner (keeping
+   its proportions) to fill the window; any excess is cut off on the right or at the bottom. */
 .page-background {
-  position: absolute;
+  position: fixed; /* does not scroll with the page (and, unlike absolute, never makes the page scrollable) */
   top: 0;
   left: 0;
   width: 100%;
   height: 100vh;  /* browser (viewport) height */
-  height: 100dvh; /* same, but also follows mobile address bars; ignored by older browsers */
+  height: 100lvh; /* on mobile, the height with the address bar hidden, so the image does not change size
+                     (jump) when scrolling shows or hides the bar; ignored by older browsers (100vh above) */
   background-image: url("sources/background.jpg"); /* relative to this file: sources/ at the project root */
   background-repeat: no-repeat;
   background-position: left 0 top 0;
@@ -34,12 +36,12 @@ body {
 }
 
 /* Panel (class "panel" in index.html), behind the top menu labels and behind the "who is" / "what is"
-   text: a grey box at 50% opacity that blurs the image behind it (frosted glass), with rounded corners.
+   text: a translucent grey box that blurs the image behind it (frosted glass), with rounded corners.
    Only the box is translucent: the text on it stays fully opaque. */
 .panel {
   padding: 16px 24px;
   border-radius: 12px;
-  background: rgba(128, 128, 128, 0.5); /* grey (#808080) at 50% opacity */
+  background: rgba(128, 128, 128, 0.7); /* grey (#808080); the last number is the opacity: 0.7 = 70% */
   -webkit-backdrop-filter: blur(10px);  /* same as the next line, for Safari before version 18 */
   backdrop-filter: blur(10px);          /* blurs the image behind the panel */
 }
@@ -131,15 +133,17 @@ body {
 }
 
 /* Text of the clicked label ("who is" or "what is"): 100px below the top menu labels, centred
-   horizontally, in white (same look as the labels), on the same panel as the labels (.panel: grey at
-   50% opacity, blurring the image behind it). The panel is as wide as the text, but stays at least
-   20px from the window edges (longer lines wrap). white-space: pre-line keeps the line breaks of the
-   text file. It starts hidden (hidden attribute in index.html) until one of the first two menu labels
-   is clicked. Do not set "display" here: it would override the hidden attribute. */
+   horizontally, in white (same look as the labels), on the same panel as the labels (.panel: translucent
+   grey, blurring the image behind it). The panel is as wide as the text, but stays at least 20px from
+   the window edges (longer lines wrap). white-space: pre-line keeps the line breaks of the text file.
+   A text taller than the window makes the page scroll (the background image stays fixed behind it).
+   It starts hidden (hidden attribute in index.html) until one of the first two menu labels is clicked.
+   Do not set "display" here: it would override the hidden attribute. */
 .page-text {
   width: fit-content;           /* the panel is as wide as the longest line of the text... */
   max-width: calc(100% - 40px); /* ...but at most the window width minus 20px on each side */
-  margin: 100px auto 0;         /* auto: centred horizontally */
+  margin: 100px auto 40px;      /* auto: centred horizontally; 40px of space below it when the page is
+                                   scrolled to the end, so the panel does not touch the window's bottom edge */
   text-align: center;
   white-space: pre-line;
   color: #ffffff;

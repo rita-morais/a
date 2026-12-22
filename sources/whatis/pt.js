@@ -11,6 +11,34 @@
  */
 window.RITA_TEXTS = window.RITA_TEXTS || {};
 window.RITA_TEXTS['whatis/pt'] = `
-O Glioblastoma é um tumor de nível 4 extremamente agressivo.
-As células cancerígenas do glioblastoma crescem rapidamente e formam tumores que invadem o cérebro.
+O glioblastoma é um tipo de tumor maligno que se desenvolve no cérebro.
+É considerado um dos tumores cerebrais mais agressivos e graves em adultos.
+O glioblastoma é um tumor que nasce a partir de células do sistema nervoso chamadas células da glia,
+que têm como função apoiar e proteger os neurónios.
+
+É um tumor que:
+
+- Cresce rapidamente.
+- Pode infiltrar-se no tecido cerebral saudável.
+- Nem sempre tem limites bem definidos.
+- Pode afetar funções como a fala, a memória, os movimentos, a visão e o comportamento.
+
+Quais são os sintomas?
+Os sintomas variam consoante a localização do tumor no cérebro. Os mais frequentes incluem:
+
+- Dores de cabeça persistentes ou progressivas.
+- Náuseas e vómitos.
+- Convulsões (epilepsia).
+- Alterações da memória e da concentração.
+- Dificuldade em falar ou compreender.
+- Perda de força num braço ou numa perna.
+- Alterações da personalidade ou do comportamento.
+- Problemas de equilíbrio e coordenação.
+
+Como é diagnosticado? Normalmente, através de:
+
+1 - Ressonância magnética cerebral: permite visualizar o tumor e perceber a sua localização e dimensão.
+2 - Biópsia ou cirurgia: permite recolher tecido tumoral.
+3 - Análise anatomopatológica e molecular: confirma o diagnóstico e identifica 
+características importantes do tumor, como alterações no gene IDH e no promotor MGMT.
 `;
