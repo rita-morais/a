@@ -2,9 +2,10 @@
  * Menu labels in Portuguese: one label per line, between the two backticks (`).
  * Edit the lines below to change the menu; empty lines are ignored.
  * Do not use the backtick character (`) inside the labels.
- * The first label is a link that shows the "who is" text (sources/whois/pt.js) and the second
- * a link that shows the "what is" text (sources/whatis/pt.js) in its place (see LABEL_TEXTS in
- * app.js), so the order of the lines matters.
+ * The first label is a link that shows the "who is" text (sources/whois/pt.js), the second a link
+ * that shows the "what is" text (sources/whatis/pt.js) in its place and the fourth a link that shows
+ * the "documents" text (sources/docs/pt.js), with a preview of the report (see
+ * LABEL_TEXTS in app.js), so the order of the lines matters.
  * Translations in this folder: en.js (English), fr.js (French) and es.js (Spanish); when the labels
  * change here, change them there too, keeping the same order.
  *

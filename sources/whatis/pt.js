@@ -1,8 +1,9 @@
 /*
- * "What is" text in Portuguese (what a glioblastoma is), shown centred 100px below the top menu
+ * "What is" text in Portuguese (what a glioblastoma is), shown centred 50px below the top menu
  * labels when the second label is clicked, in place of the "who is" text (sources/whois/pt.js).
  * Write the text between the two backticks (`); the line breaks are kept.
  * Do not use the backtick character (`) inside the text.
+ * A line that starts with an asterisk (*) is a note, shown in smaller letters.
  * Translations in this folder: en.js (English), fr.js (French) and es.js (Spanish); when the text
  * changes here, change it there too.
  *

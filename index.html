@@ -12,34 +12,96 @@
        top menu (saved in localStorage), or in Portuguese: app.js loads them from
        sources/<folder>/<language>.js (en, fr, es or pt) and sets the lang attribute of <html> to that language. -->
 
-  <!-- Top menu: the language icons and, to their right, the labels on a panel, centred at the top, styled
-       in styles.css. Panel (class "panel", also used by the text below): a translucent grey box that
-       blurs the image behind it.
+  <!-- Top menu, styled in styles.css: the labels on a panel, centred on the page at the top, and, to their
+       left, the language icons and the home icon (.top-menu-icons); on narrower windows the icons go on a
+       line above the panel, which stays centred. Panel (class "panel", also used by the text below): a
+       translucent grey box that blurs the image behind it.
        Language icons (sources/icons/<language>.png), in the same order as in the language pop-up: each one
        is a button that saves its language (data-language) and shows the page texts in it, like the button
        of the pop-up (app.js). The language name, in that language, is the alt of the image (read by screen
        readers, in the right accent thanks to the lang attribute) and the title of the button (shown when
        the mouse is over the icon). app.js marks the button of the current language with
        aria-current="true" (white ring around the icon, in styles.css).
+       Home icon (sources/icons/home.webp), between the language icons and the labels: a link that goes back
+       to the root page (the image of Rita, as when the site opens) in place of the text and the video;
+       app.js shows it without reloading the page (href="index.html": opened in a new tab, the link also
+       shows the root page). Its name, "Página inicial", is the alt of the image (read by screen readers) and
+       the title of the link (shown when the mouse is over the icon); app.js changes it to the page language
+       (HOME_TEXTS in app.js). width and height are the image's size in pixels, so the browser keeps its
+       room while it loads (styles.css sets the size it is shown at).
        The labels, in white, are loaded by app.js from sources/labels/<language>.js (one label per line).
-       The first two labels are links that show a text below: the first the "who is" text
-       (sources/whois/<language>.js), the second the "what is" text (sources/whatis/<language>.js). -->
+       The first, second and fourth labels are links that show a text below: the first the "who is" text
+       (sources/whois/<language>.js), with the video to its left, the second the "what is" text
+       (sources/whatis/<language>.js) and the fourth the "documents" text (sources/docs/<language>.js),
+       with a preview of the report, in the page language, below it. -->
   <nav class="top-menu" aria-label="Menu principal">
-    <div id="top-menu-languages" class="top-menu-languages">
-      <button type="button" data-language="en" lang="en" title="English"><img class="language-icon" src="sources/icons/en.png" alt="English"></button>
-      <button type="button" data-language="fr" lang="fr" title="Français"><img class="language-icon" src="sources/icons/fr.png" alt="Français"></button>
-      <button type="button" data-language="es" lang="es" title="Español"><img class="language-icon" src="sources/icons/es.png" alt="Español"></button>
-      <button type="button" data-language="pt" lang="pt" title="Português"><img class="language-icon" src="sources/icons/pt.png" alt="Português"></button>
+    <div class="top-menu-icons">
+      <div id="top-menu-languages" class="top-menu-languages">
+        <button type="button" data-language="en" lang="en" title="English"><img class="language-icon" src="sources/icons/en.png" alt="English"></button>
+        <button type="button" data-language="fr" lang="fr" title="Français"><img class="language-icon" src="sources/icons/fr.png" alt="Français"></button>
+        <button type="button" data-language="es" lang="es" title="Español"><img class="language-icon" src="sources/icons/es.png" alt="Español"></button>
+        <button type="button" data-language="pt" lang="pt" title="Português"><img class="language-icon" src="sources/icons/pt.png" alt="Português"></button>
+      </div>
+      <a id="top-menu-home" class="top-menu-home" href="index.html" title="Página inicial"><img src="sources/icons/home.webp" width="550" height="512" alt="Página inicial"></a>
     </div>
     <ul id="top-menu-labels" class="panel"></ul>
   </nav>
 
-  <!-- Text of the clicked label ("who is" or "what is"): 100px below the top menu labels, centred, on the
-       same panel as the labels (class "panel": translucent grey, blurring the image behind it),
-       styled in styles.css. app.js puts it here in place of the previous text (its line breaks are kept).
-       A text taller than the window makes the page scroll, over the background image (which stays fixed).
-       It starts hidden (hidden attribute) until one of the first two menu labels is clicked. -->
-  <p id="page-text" class="page-text panel" hidden></p>
+  <!-- Content below the top menu, 50px below its labels, styled in styles.css (.page-content): when the
+       site opens (root page), the image of Rita with her name above it, centred horizontally; when a menu
+       label that is a link (the first, second or fourth) is clicked, in its place, the text of the clicked
+       label, also centred horizontally (like the menu labels), with, only for the "who is" text, the video
+       to its left (aligned at the top) and, only for the "documents" text, a preview of the
+       report below it, as wide as the window minus 200px on each side. On narrow windows (phones) the video
+       goes above the text.
+       Image (sources/media/rita.jpg, a square photo) and, above it, Rita's name on a panel like the labels
+       (class "panel": translucent grey, blurring the image behind it), as wide as the photo: shown when the
+       site opens; app.js hides both (the figure) when a menu label shows its text (the home icon of the top
+       menu shows them again). width and height are the photo's size in pixels, so the browser keeps its room
+       while it loads (styles.css sets the size it is shown at). alt is empty because the name above already
+       says who it is (otherwise screen readers would read the name twice); lang="pt": screen readers read the
+       name in Portuguese whatever the page language.
+       Video (sources/media/video.mkv): shown only with the "who is" text. app.js shows it when the first
+       menu label is clicked and starts it automatically, from the beginning; it hides and pauses it when
+       another label or the home icon is clicked. muted: browsers only let a video start by itself without
+       sound (its controls turn the sound on). playsinline: on iPhones it plays in the page, not in full
+       screen. preload="metadata": the browser loads its size beforehand, so the text next to it does not
+       move when it appears. It starts hidden (hidden attribute).
+       Text of the clicked label ("who is", "what is" or "documents"): on the same panel as the labels (class
+       "panel": translucent grey, blurring the image behind it). app.js puts it here in place of the previous
+       text (its line breaks are kept; its lines that start with an asterisk, e.g. "* Relatório Original em
+       Português" in the "documents" text, are notes in smaller letters). A text taller than the window makes
+       the page scroll, over the background image (which stays fixed). It starts hidden (hidden attribute)
+       until one of these menu labels is clicked.
+       Download link of the report in the page language (sources/docs/relatorio_<language>.pdf: the original
+       report in Portuguese or its translation; app.js sets its href, hreflang and file name, the ones below
+       are those of the Portuguese report): only in browsers that cannot show PDF files in the page (e.g.
+       Chrome on Android), in place of the preview below, so that the report can still be seen there
+       (elsewhere the PDF viewer of the preview has its own download button). Below the "documents" text, on
+       a panel like it: a download icon (an arrow into a tray, drawn in SVG in the colour of the text;
+       aria-hidden: screen readers only read the file name) and the file name. download: the browser
+       downloads the file instead of opening it in place of the page; type: it is a PDF. app.js shows it (in
+       those browsers) when the fourth menu label is clicked and hides it when another label or the home icon
+       is clicked. It starts hidden (hidden attribute).
+       Preview of the report: the report in the page language (sources/docs/relatorio_<language>.pdf) in the
+       browser's PDF viewer (where its pages can be scrolled, zoomed, printed or downloaded), below the
+       "documents" text and shown only with it. app.js loads it (sets src) only when it is shown, so no PDF is
+       loaded when the site opens (and loads it again only if the page language changed since), and only in
+       browsers that show PDF files in the page: not e.g. Chrome on Android, which can only download them
+       (there the download link above is shown in its place). app.js adds #zoom=100 to its address: the pages
+       are shown at 100% zoom (their real size, centred), not enlarged to the width of the preview; the zoom
+       can still be changed in the viewer. aria-labelledby: screen readers name it with the "documents" text
+       above (in the page language). It starts hidden (hidden attribute). -->
+  <div class="page-content">
+    <figure id="page-image" class="page-image" lang="pt">
+      <figcaption class="panel">Rita Margarida de Jesus Morais</figcaption>
+      <img src="sources/media/rita.jpg" width="1080" height="1080" alt="">
+    </figure>
+    <video id="page-video" class="page-video" src="sources/media/video.mkv" muted playsinline controls preload="metadata" hidden></video>
+    <p id="page-text" class="page-text panel" hidden></p>
+    <a id="page-download" class="page-download panel" href="sources/docs/relatorio_pt.pdf" download type="application/pdf" hreflang="pt" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span>relatorio_pt.pdf</span></a>
+    <iframe id="page-preview" class="page-preview" aria-labelledby="page-text" hidden></iframe>
+  </div>
 
   <!-- Language pop-up: opened by app.js when the site opens, but only if no language is saved yet in
        localStorage (otherwise the page opens directly in the saved language, which can be changed with
@@ -69,7 +131,7 @@
     </form>
   </dialog>
 
-  <!-- Background image (sources/background.jpg): fixed in the window and anchored at its top-left corner
+  <!-- Background image (sources/media/background.jpg): fixed in the window and anchored at its top-left corner
        (0, 0), so it always fills the window, also while a long text is scrolled; styled in styles.css -->
   <div id="page-background" class="page-background" aria-hidden="true"></div>
 </body>

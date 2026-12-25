@@ -1,8 +1,10 @@
 /*
- * "Who is" text in Portuguese, shown centred 100px below the top menu labels when the first
- * label is clicked (the second label shows the "what is" text, sources/whatis/pt.js, in its place).
+ * "Who is" text in Portuguese, shown centred 50px below the top menu labels, with the video
+ * (sources/media/video.mkv) to its left, when the first label is clicked (the second label shows the
+ * "what is" text, sources/whatis/pt.js, in its place, without the video).
  * Write the text between the two backticks (`); the line breaks are kept.
  * Do not use the backtick character (`) inside the text.
+ * A line that starts with an asterisk (*) is a note, shown in smaller letters.
  * Translations in this folder: en.js (English), fr.js (French) and es.js (Spanish); when the text
  * changes here, change it there too.
  *

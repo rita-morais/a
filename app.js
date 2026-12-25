@@ -6,9 +6,30 @@
  *   language icons of the top menu), or Portuguese.
  *   The page texts are loaded from sources/<folder>/<language>.js, with <language> "en", "fr", "es" or "pt".
  * Top menu: loads the labels from sources/labels/<language>.js (one label per line) and shows them in
- *   the menu. The first two labels are links that show a text below the menu (#page-text), in place
- *   of the previous one: the first shows sources/whois/<language>.js ("who is") and the second
- *   sources/whatis/<language>.js ("what is"). The text starts hidden, until one of these labels is clicked.
+ *   the menu. The first, second and fourth labels are links that show a text below the menu
+ *   (#page-text), in place of the previous one: the first shows sources/whois/<language>.js ("who is"),
+ *   the second sources/whatis/<language>.js ("what is") and the fourth sources/docs/<language>.js
+ *   ("documents"); the third label stays plain text (see LABEL_TEXTS). The text starts hidden, until one
+ *   of these labels is clicked. The lines of these texts that start with an asterisk (*) are notes, shown
+ *   in smaller letters (NOTE_MARK).
+ * Image of the root page (#page-image, sources/media/rita.jpg with Rita's name above it, set in
+ *   index.html): shown below the menu, centred, when the site opens; it is hidden (with the name) when
+ *   one of these labels shows its text in its place.
+ * Home icon (#top-menu-home, set in index.html), between the language icons and the menu labels: goes
+ *   back to the root page (the image of Rita, in place of the text, the video and the report) without
+ *   reloading the page. Its name (tooltip and alt of its image) is shown in the page language
+ *   (HOME_TEXTS).
+ * Video (#page-video, sources/media/video.mkv, set in index.html): shown to the left of the text, only
+ *   with the "who is" text (VIDEO_TEXT). Each time it appears it starts playing automatically, from the
+ *   beginning and muted (browsers only let a video start by itself without sound; its controls turn the
+ *   sound on); it is paused when it is hidden.
+ * Report (sources/docs/relatorio_<language>.pdf, in the page language: the original report in Portuguese,
+ *   relatorio_pt.pdf, or its translation into English, French or Spanish; see getReportUrl): only with the
+ *   "documents" text (REPORT_TEXT), its preview (#page-preview, set in index.html: the PDF in the browser's
+ *   PDF viewer, which has its own download button) is shown below the text; its PDF is only loaded when
+ *   the preview is shown (the first time, and again if the page language changed). In browsers that
+ *   cannot show PDF files in the page (CAN_SHOW_PDF), the download link of the report (#page-download, set
+ *   in index.html) is shown in its place.
  * Language icons (#top-menu-languages), to the left of the menu labels: clicking one saves its language
  *   (like the button of the language pop-up) and shows the page texts in it. The icon of the current
  *   language is marked with aria-current="true" (styles.css draws a white ring around it).
@@ -19,7 +40,7 @@
  *   COUNTRY_LANGUAGES); English if the country speaks none of the 4 languages or cannot be found out.
  *   Its label and button are shown in the language selected in the dropdown, and the button saves
  *   the chosen language in localStorage and shows the page texts in that language.
- * The background image (sources/background.jpg) is set in styles.css.
+ * The background image (sources/media/background.jpg) is set in styles.css.
  *
  * The texts are .js files loaded with <script> tags, so the page works when index.html is opened
  * directly from disk (file://), where browsers block fetch() of local .txt files.
@@ -37,20 +58,97 @@
   /** id of the text shown below the menu in index.html; it starts hidden (hidden attribute). */
   const PAGE_TEXT_ID = 'page-text';
 
+  /**
+   * The lines of the texts (sources/<folder>/<language>.js) that start with this character are notes,
+   * shown in smaller letters on their own line (see fillText), e.g. "* Relatório Original em Português"
+   * below the "documents" text.
+   */
+  const NOTE_MARK = '*';
+
+  /**
+   * id of the image of the root page in index.html (a figure: sources/media/rita.jpg with Rita's name
+   * above it): shown below the menu when the site opens, until a menu label shows its text in its place
+   * (see showText); the home icon shows it again (see showRootPage).
+   */
+  const PAGE_IMAGE_ID = 'page-image';
+
+  /** id of the home icon in index.html: a link of the top menu that goes back to the root page. */
+  const HOME_LINK_ID = 'top-menu-home';
+
+  /**
+   * Name of the home icon (HOME_LINK_ID) in each page language: shown when the mouse is over it (title)
+   * and read by screen readers (alt of its image). index.html has the Portuguese one.
+   */
+  const HOME_TEXTS = {
+    en: 'Home',
+    fr: 'Accueil',
+    es: 'Inicio',
+    pt: 'Página inicial',
+  };
+
+  /**
+   * id of the video in index.html, to the left of the text (PAGE_TEXT_ID); it starts hidden (hidden
+   * attribute) and is only shown with the text in VIDEO_TEXT.
+   */
+  const PAGE_VIDEO_ID = 'page-video';
+
+  /** Text shown with the video (PAGE_VIDEO_ID) to its left: the "who is" text (see LABEL_TEXTS). */
+  const VIDEO_TEXT = 'whois';
+
+  /**
+   * id of the download link of the report in index.html, below the text (PAGE_TEXT_ID); showReport points
+   * it to the report in the page language (getReportUrl). It starts hidden (hidden attribute) and is only
+   * shown with the text in REPORT_TEXT, in browsers that cannot show PDF files in the page (not
+   * CAN_SHOW_PDF), in place of the preview.
+   */
+  const PAGE_DOWNLOAD_ID = 'page-download';
+
+  /**
+   * id of the preview of the report in index.html (an iframe), below the text (PAGE_TEXT_ID); showReport
+   * loads in it the report in the page language (getReportUrl). It starts hidden (hidden attribute) and is
+   * only shown with the text in REPORT_TEXT, if CAN_SHOW_PDF.
+   */
+  const PAGE_PREVIEW_ID = 'page-preview';
+
+  /**
+   * Added to the address of the report in the preview (PAGE_PREVIEW_ID): its pages are shown at 100% zoom
+   * (their real size, centred), not enlarged to the width of the preview; the zoom can still be changed in
+   * the PDF viewer.
+   */
+  const REPORT_PREVIEW_HASH = '#zoom=100';
+
+  /**
+   * Text shown with the report below it (its preview, PAGE_PREVIEW_ID, or, in browsers that cannot show
+   * it, its download link, PAGE_DOWNLOAD_ID): the "documents" text (see LABEL_TEXTS).
+   */
+  const REPORT_TEXT = 'docs';
+
+  /**
+   * Whether the browser shows PDF files in the page (navigator.pdfViewerEnabled), so that the preview of
+   * the report (PAGE_PREVIEW_ID) can be shown: not e.g. Chrome on Android, which can only download them
+   * (there the download link, PAGE_DOWNLOAD_ID, is shown in its place). Older browsers do not tell
+   * (undefined): the preview is shown.
+   */
+  const CAN_SHOW_PDF = navigator.pdfViewerEnabled !== false;
+
   /** Language of the page while no language is saved in localStorage (see LANGUAGE_STORAGE_KEY). */
   const DEFAULT_LANGUAGE = 'pt';
 
   /**
    * Texts shown by the menu labels, by the position of the label in sources/labels/<language>.js:
-   * the first label shows sources/whois/<language>.js and the second sources/whatis/<language>.js.
-   * These labels are links; the other labels stay plain text.
+   * the first label shows sources/whois/<language>.js, the second sources/whatis/<language>.js and the
+   * fourth sources/docs/<language>.js. These labels are links; the other labels (null: the third, "how to
+   * help") stay plain text.
    */
-  const LABEL_TEXTS = ['whois', 'whatis'];
+  const LABEL_TEXTS = ['whois', 'whatis', null, 'docs'];
 
   /** Language of the page texts: "en", "fr", "es" or "pt" (see setPageLanguage). */
   let pageLanguage = DEFAULT_LANGUAGE;
 
-  /** Text chosen with the menu labels ("whois" or "whatis"), or null while no label was clicked. */
+  /**
+   * Text chosen with the menu labels ("whois", "whatis" or "docs"), or null on the root page (no label
+   * clicked yet, or the home icon clicked after it).
+   */
   let currentText = null;
 
   /**
@@ -147,8 +245,100 @@
   }
 
   /**
-   * Shows a text below the menu (#page-text), in place of the previous text: "whois" or "whatis",
-   * from sources/<text>/<language>.js in the page language. styles.css (.page-text) keeps its line breaks.
+   * Puts a text in an element, in place of its content, keeping its line breaks (shown by styles.css,
+   * white-space: pre-line). Its lines that start with NOTE_MARK are notes: each one goes in a
+   * <small class="page-note"> element (styles.css: smaller letters, on its own line).
+   * Only text nodes and textContent (not innerHTML), so the file cannot inject HTML.
+   */
+  function fillText(element, text) {
+    const fragment = document.createDocumentFragment();
+    let lines = []; // lines of text since the previous note
+    const appendLines = () => {
+      if (lines.length > 0) {
+        fragment.append(lines.join('\n'));
+        lines = [];
+      }
+    };
+    text.split(/\r?\n/).forEach((line) => {
+      if (line.trimStart().startsWith(NOTE_MARK)) {
+        appendLines();
+        const note = document.createElement('small');
+        note.className = 'page-note';
+        note.textContent = line.trim();
+        fragment.append(note);
+      } else {
+        lines.push(line);
+      }
+    });
+    appendLines();
+    element.replaceChildren(fragment);
+  }
+
+  /**
+   * Shows the video (#page-video), to the left of the text, or hides it. Each time it appears it starts
+   * playing automatically, from the beginning and muted (browsers only let a video start by itself
+   * without sound; its controls turn the sound on). When it is hidden it is paused.
+   */
+  function showVideo(show) {
+    const video = document.getElementById(PAGE_VIDEO_ID);
+    if (show === !video.hidden) {
+      return; // already shown (e.g. the language was changed) or already hidden: nothing to do
+    }
+    video.hidden = !show;
+    if (!show) {
+      video.pause();
+      video.muted = true; // if the sound was turned on: muted again, so it can start by itself next time
+      return;
+    }
+    video.currentTime = 0;
+    video.play().catch((error) => {
+      if (error.name !== 'AbortError') { // AbortError: hidden again before it started, not a problem
+        console.error('Could not play the video "' + video.src + '".', error);
+      }
+    });
+  }
+
+  /**
+   * Returns the address of the report in the given language: sources/docs/relatorio_<language>.pdf, the
+   * original report in Portuguese (relatorio_pt.pdf) or its translation into English, French or Spanish
+   * (relatorio_en.pdf, relatorio_fr.pdf, relatorio_es.pdf).
+   */
+  function getReportUrl(language) {
+    return new URL('docs/relatorio_' + language + '.pdf', SOURCES_URL).href;
+  }
+
+  /**
+   * Shows the report in the page language below the text, or hides it: its preview (#page-preview) in
+   * browsers that show PDF files in the page (CAN_SHOW_PDF), otherwise its download link (#page-download)
+   * in its place. The preview only loads its PDF when it is shown (not when the site opens), and loads it
+   * again only if the page language changed since (the PDF of the new language).
+   */
+  function showReport(show) {
+    const url = getReportUrl(pageLanguage);
+    const preview = document.getElementById(PAGE_PREVIEW_ID);
+    const showPreview = show && CAN_SHOW_PDF;
+    if (showPreview && preview.src !== url + REPORT_PREVIEW_HASH) {
+      preview.src = url + REPORT_PREVIEW_HASH;
+    }
+    preview.hidden = !showPreview;
+    const download = document.getElementById(PAGE_DOWNLOAD_ID);
+    const showDownload = show && !CAN_SHOW_PDF;
+    if (showDownload) {
+      download.href = url;
+      download.hreflang = pageLanguage; // the language of the linked file
+      // the file name, shown after the download icon (textContent, not innerHTML)
+      download.querySelector('span').textContent = url.slice(url.lastIndexOf('/') + 1);
+    }
+    download.hidden = !showDownload;
+  }
+
+  /**
+   * Shows a text below the menu (#page-text), in place of the previous text (or of the image of the root
+   * page, which is hidden): "whois", "whatis" or "docs", from sources/<text>/<language>.js in the page
+   * language. styles.css (.page-text) keeps its line breaks; its notes (lines that start with NOTE_MARK)
+   * are shown in smaller letters (fillText).
+   * The video is shown to its left only with the "who is" text (VIDEO_TEXT), and the report in the page
+   * language (its preview, or its download link) below it only with the "documents" text (REPORT_TEXT).
    */
   function showText(text) {
     currentText = text;
@@ -159,16 +349,35 @@
           return; // another label or language was chosen while this text was loading
         }
         const element = document.getElementById(PAGE_TEXT_ID);
-        // trim() drops the empty lines around the text; textContent, so the file cannot inject HTML
-        element.textContent = content.trim();
+        fillText(element, content.trim()); // trim() drops the empty lines around the text
+        document.getElementById(PAGE_IMAGE_ID).hidden = true; // the text takes the place of the image
         element.hidden = false;
+        // in the same step as the text, so that they all appear together
+        showVideo(text === VIDEO_TEXT);
+        showReport(text === REPORT_TEXT);
       })
       .catch((error) => {
         console.error('Could not load the text "' + name + '".', error);
       });
   }
 
-  /** Creates a menu link with the given label that shows a text ("whois" or "whatis") when clicked. */
+  /**
+   * Goes back to the root page, as when the site opens: shows the image of Rita (#page-image) in place
+   * of the text, the video and the report (its preview or its download link), which are hidden (the video
+   * is paused). Used by the home icon.
+   */
+  function showRootPage() {
+    currentText = null; // no text chosen: a text still loading is not shown, nor shown again with the language
+    document.getElementById(PAGE_TEXT_ID).hidden = true;
+    showVideo(false);
+    showReport(false);
+    document.getElementById(PAGE_IMAGE_ID).hidden = false;
+  }
+
+  /**
+   * Creates a menu link with the given label that shows a text ("whois", "whatis" or "docs") when
+   * clicked.
+   */
   function createTextLink(label, text) {
     const link = document.createElement('a');
     link.href = '#' + PAGE_TEXT_ID; // a real link, so it can be focused and used with the keyboard (Enter)
@@ -227,14 +436,30 @@
   }
 
   /**
+   * Shows the name of the home icon (title of the link and alt of its image) in the given language
+   * (HOME_TEXTS).
+   */
+  function translateHomeLink(language) {
+    const text = HOME_TEXTS[language];
+    if (!text) {
+      return; // no name in this language: keep the current one
+    }
+    const link = document.getElementById(HOME_LINK_ID);
+    link.title = text;
+    link.querySelector('img').alt = text;
+  }
+
+  /**
    * Shows the page in the given language ("en", "fr", "es" or "pt"): marks its icon in the top menu,
-   * loads the menu labels and, if a label was clicked, the text below the menu from their
-   * sources/<folder>/<language>.js files.
+   * translates the name of the home icon, loads the menu labels and, if a label was clicked, the text
+   * below the menu from their sources/<folder>/<language>.js files (with the "documents" text, the report
+   * in that language too: see showText).
    */
   function setPageLanguage(language) {
     pageLanguage = language;
     document.documentElement.lang = language; // <html lang>: screen readers read the page in this language
     markLanguageIcon(language);
+    translateHomeLink(language);
     loadLabels(language);
     if (currentText) {
       showText(currentText);
@@ -350,6 +575,17 @@
     });
   }
 
+  /**
+   * Makes the home icon of the top menu (#top-menu-home in index.html) go back to the root page
+   * (showRootPage) without reloading the page.
+   */
+  function setUpHomeLink() {
+    document.getElementById(HOME_LINK_ID).addEventListener('click', (event) => {
+      event.preventDefault(); // do not load index.html again: the root page is shown at once
+      showRootPage();
+    });
+  }
+
   // If a language is saved in localStorage (chosen before in the pop-up or with the language icons),
   // the page opens in it and the pop-up is not shown.
   // Otherwise the page opens in Portuguese and the pop-up opens with the language of the visitor's
@@ -357,6 +593,7 @@
   // as soon as the country is known (usually a fraction of a second; at most about 3 s if the services
   // do not answer); but not if a language icon was clicked meanwhile, as that already saved a language.
   setUpLanguageIcons();
+  setUpHomeLink();
   const savedLanguage = getSavedLanguage();
   setPageLanguage(savedLanguage || DEFAULT_LANGUAGE);
   if (!savedLanguage) {
