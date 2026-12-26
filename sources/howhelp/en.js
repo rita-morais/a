@@ -1,8 +1,8 @@
 /*
  * "How to help" text in English (the vaccine and the crowdfunding campaign to pay for it; translation
  * of pt.js, in this folder), shown centred below the top menu labels, under the GoFundMe image
- * (sources/media/gofundme.jpg), when the third label is clicked, in place of the other texts. Write the
- * text between the two backticks (`); the line breaks are kept.
+ * (sources/media/gofundme.jpg, above all the texts), when the third label is clicked, in place of the
+ * other texts. Write the text between the two backticks (`); the line breaks are kept.
  * Do not use the backtick character (`) inside the text.
  * A line that starts with an asterisk (*) is a note, shown in smaller letters.
  * \n at the end of a line (as in pt.js) adds an empty line after it, between two paragraphs.

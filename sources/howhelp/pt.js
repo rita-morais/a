@@ -1,7 +1,7 @@
 /*
  * "How to help" text in Portuguese (the vaccine and the crowdfunding campaign to pay for it), shown
- * centred below the top menu labels, under the GoFundMe image (sources/media/gofundme.jpg), when the third
- * label (Como Ajudar) is clicked, in place of the other texts.
+ * centred below the top menu labels, under the GoFundMe image (sources/media/gofundme.jpg, above all the
+ * texts), when the third label (Como Ajudar) is clicked, in place of the other texts.
  * Write the text between the two backticks (`); the line breaks are kept.
  * Do not use the backtick character (`) inside the text.
  * A line that starts with an asterisk (*) is a note, shown in smaller letters.

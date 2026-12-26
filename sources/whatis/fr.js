@@ -1,7 +1,8 @@
 /*
  * "What is" text in French (what a glioblastoma is; translation of pt.js, in this folder), shown
- * centred 50px below the top menu labels when the second label is clicked, in place of the
- * "who is" text. Write the text between the two backticks (`); the line breaks are kept.
+ * centred below the top menu labels, under the GoFundMe image (sources/media/gofundme.jpg, above all the
+ * texts), when the second label is clicked, in place of the "who is" text. Write the text between the
+ * two backticks (`); the line breaks are kept.
  * Do not use the backtick character (`) inside the text.
  * A line that starts with an asterisk (*) is a note, shown in smaller letters.
  *

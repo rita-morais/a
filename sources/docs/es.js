@@ -1,8 +1,9 @@
 /*
- * "Documents" text in Spanish (translation of pt.js, in this folder), shown centred 50px below the top
- * menu labels when the fourth label is clicked, in place of the other texts, with a preview of the
- * report in Spanish (sources/docs/relatorio_es.pdf, translation of relatorio_pt.pdf; loaded by app.js)
- * below it. Write the text between the two backticks (`); the line breaks are kept.
+ * "Documents" text in Spanish (translation of pt.js, in this folder), shown centred below the top menu
+ * labels, under the GoFundMe image (sources/media/gofundme.jpg, above all the texts), when the fourth
+ * label is clicked, in place of the other texts, with a preview of the report in Spanish
+ * (sources/docs/relatorio_es.pdf, translation of relatorio_pt.pdf; loaded by app.js) below it. Write the
+ * text between the two backticks (`); the line breaks are kept.
  * Do not use the backtick character (`) inside the text.
  * A line that starts with an asterisk (*) is a note, shown in smaller letters (like the last line here).
  *

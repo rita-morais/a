@@ -24,12 +24,13 @@
  *   with the "who is" text (VIDEO_TEXT), so also when the site opens (the slideshow on the other side of the
  *   text). Each time it appears it starts playing automatically, from the beginning and muted (browsers only
  *   let a video start by itself without sound; its controls turn the sound on); it is paused when it is hidden.
- * GoFundMe image (#page-gofundme, sources/media/gofundme.jpg, set in index.html): shown above the text, only
- *   with the "how to help" text (GOFUNDME_TEXT).
+ * GoFundMe image (#page-gofundme, sources/media/gofundme.jpg, set in index.html): shown above the text, with
+ *   all the texts, always in the same place (this script does not change it).
  * Report (sources/docs/relatorio_<language>.pdf, in the page language: the original report in Portuguese,
  *   relatorio_pt.pdf, or its translation into English, French or Spanish; see getReportUrl): only with the
  *   "documents" text (REPORT_TEXT), its preview (#page-preview, set in index.html: the PDF in the browser's
- *   PDF viewer, which has its own download button) is shown below the text; its PDF is only loaded when
+ *   PDF viewer, which has its own download button; at 100% zoom and without the side panel with the
+ *   thumbnails of the pages, REPORT_PREVIEW_HASH) is shown below the text; its PDF is only loaded when
  *   the preview is shown (the first time, and again if the page language changed). In browsers that
  *   cannot show PDF files in the page (CAN_SHOW_PDF), the download link of the report (#page-download, set
  *   in index.html) is shown in its place.
@@ -106,15 +107,6 @@
   const VIDEO_TEXT = 'whois';
 
   /**
-   * id of the GoFundMe image in index.html (sources/media/gofundme.jpg), above the text (PAGE_TEXT_ID); it
-   * starts hidden (hidden attribute) and is only shown with the text in GOFUNDME_TEXT.
-   */
-  const PAGE_GOFUNDME_ID = 'page-gofundme';
-
-  /** Text shown with the GoFundMe image (PAGE_GOFUNDME_ID) above it: the "how to help" text (see LABEL_TEXTS). */
-  const GOFUNDME_TEXT = 'howhelp';
-
-  /**
    * id of the download link of the report in index.html, below the text (PAGE_TEXT_ID); showReport points
    * it to the report in the page language (getReportUrl). It starts hidden (hidden attribute) and is only
    * shown with the text in REPORT_TEXT, in browsers that cannot show PDF files in the page (not
@@ -130,11 +122,15 @@
   const PAGE_PREVIEW_ID = 'page-preview';
 
   /**
-   * Added to the address of the report in the preview (PAGE_PREVIEW_ID): its pages are shown at 100% zoom
-   * (their real size, centred), not enlarged to the width of the preview; the zoom can still be changed in
-   * the PDF viewer.
+   * Added to the address of the report in the preview (PAGE_PREVIEW_ID), "PDF open parameters" read by the
+   * browser's PDF viewer (each browser ignores those it does not know):
+   * - zoom=100: its pages are shown at 100% zoom (their real size, centred), not enlarged to the width of the
+   *   preview;
+   * - navpanes=0 (Chrome, Edge) and pagemode=none (Firefox): the viewer opens without its side panel with the
+   *   thumbnails of the pages.
+   * The zoom can still be changed, and the side panel opened, in the PDF viewer.
    */
-  const REPORT_PREVIEW_HASH = '#zoom=100';
+  const REPORT_PREVIEW_HASH = '#zoom=100&navpanes=0&pagemode=none';
 
   /**
    * Text shown with the report below it (its preview, PAGE_PREVIEW_ID, or, in browsers that cannot show
@@ -425,9 +421,9 @@
    * line breaks; its notes (lines that start with NOTE_MARK) are shown in smaller letters (fillText).
    * Its label in the menu is marked as the current one (markCurrentLabel: it stays underlined).
    * The slideshow is shown to its left and the video to its right only with the "who is" text
-   * (SLIDESHOW_TEXT, VIDEO_TEXT), the GoFundMe image above it only with the "how to help" text
-   * (GOFUNDME_TEXT), and the report in the page language (its preview, or its download link) below it only
-   * with the "documents" text (REPORT_TEXT).
+   * (SLIDESHOW_TEXT, VIDEO_TEXT), and the report in the page language (its preview, or its download link)
+   * below it only with the "documents" text (REPORT_TEXT). The GoFundMe image above it (index.html) is
+   * always shown, with all the texts: nothing to do here.
    */
   function showText(text) {
     currentText = text;
@@ -444,7 +440,6 @@
         // in the same step as the text, so that they all appear together
         showSlideshow(text === SLIDESHOW_TEXT);
         showVideo(text === VIDEO_TEXT);
-        document.getElementById(PAGE_GOFUNDME_ID).hidden = text !== GOFUNDME_TEXT;
         showReport(text === REPORT_TEXT);
       })
       .catch((error) => {

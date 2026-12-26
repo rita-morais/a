@@ -25,13 +25,13 @@
        the mouse is over the icon). app.js marks the button of the current language with
        aria-current="true" (white ring around the icon, in styles.css).
        The labels, in white, are loaded by app.js from sources/labels/<language>.js (one label per line).
-       The four labels are links that show a text below: the first the "who is" text
-       (sources/whois/<language>.js), with a slideshow of photos of Rita to its left and a video to its right,
-       the second the "what is" text (sources/whatis/<language>.js), the third the "how to help" text
-       (sources/howhelp/<language>.js) and the fourth the "documents" text (sources/docs/<language>.js), with
-       a preview of the report, in the page language, below it. When the site opens, the "who is" text is
-       shown, as if the first label had been clicked. The label of the text shown stays underlined (app.js
-       marks it with aria-current="page"). -->
+       The four labels are links that show a text below (under the GoFundMe image, which is above all of
+       them): the first the "who is" text (sources/whois/<language>.js), with a slideshow of photos of Rita
+       to its left and a video to its right, the second the "what is" text (sources/whatis/<language>.js),
+       the third the "how to help" text (sources/howhelp/<language>.js) and the fourth the "documents" text
+       (sources/docs/<language>.js), with a preview of the report, in the page language, below it. When the
+       site opens, the "who is" text is shown, as if the first label had been clicked. The label of the text
+       shown stays underlined (app.js marks it with aria-current="page"). -->
   <nav class="top-menu" aria-label="Menu principal">
     <div id="top-menu-languages" class="top-menu-languages">
       <button type="button" data-language="en" lang="en" title="English"><img class="language-icon" src="sources/icons/en.png" alt="English"></button>
@@ -42,14 +42,19 @@
     <ul id="top-menu-labels" class="panel"></ul>
   </nav>
 
-  <!-- Content below the top menu, 50px below its labels, styled in styles.css (.page-content): the text of the
-       clicked menu label ("who is", "what is", "how to help" or "documents"; when the site opens, the "who is"
-       text, that of the first label), centred horizontally (like the menu labels), with, only for the "who is"
-       text, a slideshow of photos of Rita to its left and a video to its right (both aligned at the top with
-       the text; on windows narrower than 1200px the video goes below the text), only for the "how to help"
-       text, the GoFundMe image above it, and, only for the "documents"
-       text, a preview of the report below it, as wide as the window minus 200px on each side. On narrow
-       windows (phones) the slideshow goes above the text and the video below it.
+  <!-- Content below the top menu, 50px below its labels, styled in styles.css (.page-content): at the top, the
+       GoFundMe image, with all the texts, and below it the text of the clicked menu label ("who is", "what is",
+       "how to help" or "documents"; when the site opens, the "who is" text, that of the first label), both
+       centred horizontally (like the menu labels), with, only for the "who is" text, a slideshow of photos of
+       Rita to its left and a video to its right (both aligned at the top with the text; on windows narrower
+       than 1200px the video goes below the text), and, only for the "documents" text, a preview of the report
+       below it, as wide as the window minus 200px on each side. On narrow windows (phones) the slideshow goes
+       above the text (below the GoFundMe image) and the video below it.
+       GoFundMe image (sources/media/gofundme.jpg, the GoFundMe logo, 1224x612 pixels: width and height, as
+       for the photos below; styles.css sets the size it is shown at): always shown, in the same place with all
+       the texts, above them (app.js does not change it). It is the first element here so that on phones, where
+       they are shown in the order of the lines below, it is at the top there too, above the slideshow (on
+       wider windows styles.css places each one). alt: the name in the logo, the same in all the languages.
        Slideshow (the photos below, in this order: sources/media/rita.jpg and rita_2.jpg to rita_6.jpg, square
        photos, except rita_2.jpg, of 1080x904 pixels, cut at both sides by styles.css): one photo at a time,
        shown only with the "who is" text. app.js shows it when the site opens and when the first menu label is
@@ -77,16 +82,13 @@
        not in full screen. preload="metadata": until it plays, the browser only loads the start of the file
        (its size and duration). styles.css gives it the proportions of the video (9:16), so the text next to it
        does not move when the video is loaded. It starts hidden (hidden attribute).
-       GoFundMe image (sources/media/gofundme.jpg, the GoFundMe logo, 1224x612 pixels: width and height, as
-       for the photos; styles.css sets the size it is shown at): shown only with the "how to help" text, above
-       it. app.js shows it when the third menu label is clicked and hides it when another label is clicked.
-       alt: the name in the logo, the same in all the languages. It starts hidden (hidden attribute).
-       Text of the clicked label ("who is", "what is", "how to help" or "documents"): on the same panel as the
-       labels (class "panel": translucent grey, blurring the image behind it), centred. app.js puts it here in
-       place of the previous text (its line breaks are kept; its lines that start with an asterisk, e.g.
-       "* Relatório Original em Português" in the "documents" text, are notes in smaller letters). A text
-       taller than the window makes the page scroll, over the background image (which stays fixed). It starts
-       hidden (hidden attribute) until app.js has loaded it (the "who is" text, when the site opens).
+       Text of the clicked label ("who is", "what is", "how to help" or "documents"): below the GoFundMe image,
+       on the same panel as the labels (class "panel": translucent grey, blurring the image behind it),
+       centred. app.js puts it here in place of the previous text (its line breaks are kept; its lines that
+       start with an asterisk, e.g. "* Relatório Original em Português" in the "documents" text, are notes in
+       smaller letters). A text taller than the window makes the page scroll, over the background image (which
+       stays fixed). It starts hidden (hidden attribute) until app.js has loaded it (the "who is" text, when
+       the site opens).
        Download link of the report in the page language (sources/docs/relatorio_<language>.pdf: the original
        report in Portuguese or its translation; app.js sets its href, hreflang and file name, the ones below
        are those of the Portuguese report): only in browsers that cannot show PDF files in the page (e.g.
@@ -102,11 +104,13 @@
        "documents" text and shown only with it. app.js loads it (sets src) only when it is shown, so no PDF is
        loaded when the site opens (and loads it again only if the page language changed since), and only in
        browsers that show PDF files in the page: not e.g. Chrome on Android, which can only download them
-       (there the download link above is shown in its place). app.js adds #zoom=100 to its address: the pages
-       are shown at 100% zoom (their real size, centred), not enlarged to the width of the preview; the zoom
-       can still be changed in the viewer. aria-labelledby: screen readers name it with the "documents" text
-       above (in the page language). It starts hidden (hidden attribute). -->
+       (there the download link above is shown in its place). app.js adds #zoom=100&navpanes=0&pagemode=none
+       to its address (REPORT_PREVIEW_HASH): the pages are shown at 100% zoom (their real size, centred), not
+       enlarged to the width of the preview, and without the side panel with the thumbnails of the pages; the
+       zoom can still be changed, and the side panel opened, in the viewer. aria-labelledby: screen readers
+       name it with the "documents" text above (in the page language). It starts hidden (hidden attribute). -->
   <div class="page-content">
+    <img id="page-gofundme" class="page-gofundme" src="sources/media/gofundme.jpg" width="1224" height="612" alt="GoFundMe">
     <div id="page-slideshow" class="page-slideshow" role="group" aria-label="Fotografias da Rita" hidden>
       <img src="sources/media/rita.jpg" width="1080" height="1080" alt="">
       <img src="sources/media/rita_2.jpg" width="1080" height="904" alt="">
@@ -117,7 +121,6 @@
       <button type="button" class="page-slideshow-previous" aria-label="Fotografia anterior" title="Fotografia anterior"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
       <button type="button" class="page-slideshow-next" aria-label="Fotografia seguinte" title="Fotografia seguinte"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
-    <img id="page-gofundme" class="page-gofundme" src="sources/media/gofundme.jpg" width="1224" height="612" alt="GoFundMe" hidden>
     <p id="page-text" class="page-text panel" hidden></p>
     <video id="page-video" class="page-video" src="sources/media/video.mp4" muted playsinline controls preload="metadata" hidden></video>
     <a id="page-download" class="page-download panel" href="sources/docs/relatorio_pt.pdf" download type="application/pdf" hreflang="pt" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span>relatorio_pt.pdf</span></a>

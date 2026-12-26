@@ -180,28 +180,28 @@ body {
   box-shadow: 0 0 0 2px #ffffff, 0 1px 3px 2px rgba(0, 0, 0, 0.6);
 }
 
-/* Content below the top menu (index.html .page-content), 50px below the top menu labels: the text of the
-   clicked menu label (.page-text; when the site opens, the "who is" text, that of the first label),
-   centred horizontally (like the menu labels), with, only with the "who is" text, the slideshow of
-   photos (.page-slideshow) to its left and the video (.page-video) to its right, each 40px from it (the
-   slideshow, the text and the video are aligned at the top), only with the "how to help" text, the GoFundMe
-   image (.page-gofundme) above it, and, only with the "documents" text, the preview of the report
-   (.page-preview) below it (in browsers that cannot show it, the download link of the report,
-   .page-download, in its place).
-   Rows (grid-row): the GoFundMe image in the first one (with the other texts it is empty, so 0px high), the
-   text in the second one, with the slideshow and the video, and the preview (or the download link) in the
-   third one.
-   A grid of 3 columns, as in the top menu: the text (or the download link) in the middle one, as wide as
-   its content (the preview, wider, goes across the 3 columns); the first and the last are equally wide
-   (1fr), so the middle one is in the centre of the page, the slideshow is at the right end of the first one
-   and the video at the left end of the last one, next to the text. On windows too narrow for that (the
-   first column needs room for the slideshow and its 40px), the text moves to the right only as much as
-   needed (the last column gets narrower, but keeps room for the video and its 40px).
+/* Content below the top menu (index.html .page-content), 50px below the top menu labels: at the top, the
+   GoFundMe image (.page-gofundme), the same with all the texts, and below it the text of the clicked menu
+   label (.page-text; when the site opens, the "who is" text, that of the first label), both centred
+   horizontally (like the menu labels), with, only with the "who is" text, the slideshow of photos
+   (.page-slideshow) to its left and the video (.page-video) to its right, each 40px from it (the slideshow,
+   the text and the video are aligned at the top, below the image), and, only with the "documents" text, the
+   preview of the report (.page-preview) below it (in browsers that cannot show it, the download link of the
+   report, .page-download, in its place).
+   Rows (grid-row): the GoFundMe image in the first one, the text in the second one, with the slideshow and
+   the video, and the preview (or the download link) in the third one.
+   A grid of 3 columns, as in the top menu: the GoFundMe image and the text (or the download link) in the
+   middle one, as wide as its content (the preview, wider, goes across the 3 columns); the first and the last
+   are equally wide (1fr), so the middle one is in the centre of the page, the slideshow is at the right end
+   of the first one and the video at the left end of the last one, next to the text. On windows too narrow
+   for that (the first column needs room for the slideshow and its 40px), the text moves to the right only as
+   much as needed (the last column gets narrower, but keeps room for the video and its 40px), and the image
+   with it, so it stays centred above the text.
    They stay at least 20px from the window edges (the text panel gets narrower and its longer lines wrap;
    the preview stays 200px from them); 40px of space below them when the page is scrolled to the end, so
    they do not touch the window's bottom edge.
    On windows narrower than 1200px the video goes below the text, and on narrow windows (phones) the
-   slideshow goes above the text (@media rules after .page-preview). */
+   slideshow goes above the text, below the image (@media rules after .page-preview). */
 .page-content {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -319,14 +319,13 @@ body {
 }
 
 /* GoFundMe image (index.html #page-gofundme: sources/media/gofundme.jpg, the GoFundMe logo, 1224x612 pixels),
-   above the "how to help" text: in the first row of .page-content, in the middle column like the text,
-   centred, 40px above the text (as the slideshow and the video from the "who is" text). 300px wide and
-   150px high (the proportions of the image, 2:1, given by its width and height in index.html), or narrower
-   (and lower) if the window is too narrow. Same rounded corners as the panels. app.js shows it only with
-   the "how to help" text.
-   Do not set "display" here: it would override the hidden attribute. */
+   above the text, with all the texts, in the same place: in the first row of .page-content (at its top, 50px
+   below the menu labels), in the middle column like the text, centred, 40px above the text (as the slideshow
+   and the video from the "who is" text). 300px wide and 150px high (the proportions of the image, 2:1, given
+   by its width and height in index.html), or narrower (and lower) if the window is too narrow. Same rounded
+   corners as the panels. */
 .page-gofundme {
-  grid-row: 1;          /* the row above the text (without the image it is empty: 0px high) */
+  grid-row: 1;          /* the first row, above the text (and above the slideshow and the video) */
   grid-column: 2;       /* middle column of .page-content, like the text */
   justify-self: center; /* centred above the text */
   width: 300px;
@@ -339,9 +338,8 @@ body {
 /* Text of the clicked label ("who is", "what is", "how to help" or "documents"; when the site opens, "who
    is"), in white (same look as the labels), on the same panel as the labels (.panel: translucent grey,
    blurring the image behind it), in the middle column of .page-content: centred on the page, like the menu
-   labels (the "who is" text with the slideshow to its left and the video to its right, the "how to help"
-   text with the GoFundMe image above it, the "documents" text with the preview of the report below it; the
-   "what is" text alone).
+   labels (all the texts with the GoFundMe image above them; the "who is" text also with the slideshow to its
+   left and the video to its right, and the "documents" text with the preview of the report below it).
    The panel is as wide as the text, but no wider than the room left for it in .page-content (longer lines
    wrap).
    white-space: pre-line keeps the line breaks of the text file.
@@ -451,8 +449,8 @@ body {
 }
 
 /* Narrow windows (phones, up to 600px wide): no room for the slideshow and the video next to the text, so
-   .page-content is a column instead of the grid (in the order of index.html): the slideshow above the text
-   and the video below it (the GoFundMe image above the text too, as on wider windows), all centred
+   .page-content is a column instead of the grid (in the order of index.html): the GoFundMe image at the top
+   (as on wider windows), then the slideshow, above the text, and the video below it, all centred
    horizontally (align-items: center below) and 40px apart (as side by side on wider windows); the preview of
    the report 32px below the text (its download link 16px), as on wider windows, the preview as wide as the
    window minus the 20px margins of .page-content (with 200px on each side it would be too narrow). */
@@ -477,7 +475,7 @@ body {
   }
 
   .page-gofundme {
-    margin-bottom: 0;         /* the 40px gap below separates it from the text */
+    margin-bottom: 0;         /* the 40px gap below separates it from the slideshow or the text */
   }
 
   .page-download {
