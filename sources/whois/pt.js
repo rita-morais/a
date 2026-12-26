@@ -1,7 +1,9 @@
 /*
- * "Who is" text in Portuguese, shown centred 50px below the top menu labels, with the video
- * (sources/media/video.mkv) to its left, when the first label is clicked (the second label shows the
- * "what is" text, sources/whatis/pt.js, in its place, without the video).
+ * "Who is" text in Portuguese, shown centred 50px below the top menu labels, with the slideshow of
+ * photos of Rita (sources/media/rita.jpg, rita_2.jpg and rita_3.jpg) to its left and the video
+ * (sources/media/video.mp4) to its right, when the site opens and when the first label is clicked (the
+ * second label shows the "what is" text, sources/whatis/pt.js, in its place, without the slideshow and the
+ * video).
  * Write the text between the two backticks (`); the line breaks are kept.
  * Do not use the backtick character (`) inside the text.
  * A line that starts with an asterisk (*) is a note, shown in smaller letters.

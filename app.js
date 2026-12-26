@@ -6,23 +6,23 @@
  *   language icons of the top menu), or Portuguese.
  *   The page texts are loaded from sources/<folder>/<language>.js, with <language> "en", "fr", "es" or "pt".
  * Top menu: loads the labels from sources/labels/<language>.js (one label per line) and shows them in
- *   the menu. The first, second and fourth labels are links that show a text below the menu
- *   (#page-text), in place of the previous one: the first shows sources/whois/<language>.js ("who is"),
- *   the second sources/whatis/<language>.js ("what is") and the fourth sources/docs/<language>.js
- *   ("documents"); the third label stays plain text (see LABEL_TEXTS). The text starts hidden, until one
- *   of these labels is clicked. The lines of these texts that start with an asterisk (*) are notes, shown
- *   in smaller letters (NOTE_MARK).
- * Image of the root page (#page-image, sources/media/rita.jpg with Rita's name above it, set in
- *   index.html): shown below the menu, centred, when the site opens; it is hidden (with the name) when
- *   one of these labels shows its text in its place.
- * Home icon (#top-menu-home, set in index.html), between the language icons and the menu labels: goes
- *   back to the root page (the image of Rita, in place of the text, the video and the report) without
- *   reloading the page. Its name (tooltip and alt of its image) is shown in the page language
- *   (HOME_TEXTS).
- * Video (#page-video, sources/media/video.mkv, set in index.html): shown to the left of the text, only
- *   with the "who is" text (VIDEO_TEXT). Each time it appears it starts playing automatically, from the
- *   beginning and muted (browsers only let a video start by itself without sound; its controls turn the
- *   sound on); it is paused when it is hidden.
+ *   the menu. The four labels are links that show a text below the menu (#page-text), centred, in place
+ *   of the previous one (see LABEL_TEXTS): the first shows sources/whois/<language>.js ("who is"), the
+ *   second sources/whatis/<language>.js ("what is"), the third sources/howhelp/<language>.js ("how to
+ *   help") and the fourth sources/docs/<language>.js ("documents"). When the site opens, the "who is"
+ *   text is shown (DEFAULT_TEXT), as if the first label had been clicked. The label of the text shown is
+ *   marked as the current one (aria-current="page"; styles.css keeps it underlined). The lines of these
+ *   texts that start with an asterisk (*) are notes, shown in smaller letters (NOTE_MARK).
+ * Slideshow (#page-slideshow, set in index.html): photos of Rita (sources/media/rita.jpg, rita_2.jpg and
+ *   rita_3.jpg), one at a time, shown to the left of the text, only with the "who is" text (SLIDESHOW_TEXT),
+ *   so also when the site opens. Each time it appears it starts from the first photo; while it is shown, the
+ *   next photo comes by itself every 5 seconds (SLIDESHOW_INTERVAL; after the last one, the first one
+ *   again), and its arrows show the previous or the next photo (the 5 seconds then count from the click).
+ *   Its name and the names of its arrows are in the page language (SLIDESHOW_TEXTS).
+ * Video (#page-video, sources/media/video.mp4, set in index.html): shown to the right of the text, only
+ *   with the "who is" text (VIDEO_TEXT), so also when the site opens (the slideshow on the other side of the
+ *   text). Each time it appears it starts playing automatically, from the beginning and muted (browsers only
+ *   let a video start by itself without sound; its controls turn the sound on); it is paused when it is hidden.
  * Report (sources/docs/relatorio_<language>.pdf, in the page language: the original report in Portuguese,
  *   relatorio_pt.pdf, or its translation into English, French or Spanish; see getReportUrl): only with the
  *   "documents" text (REPORT_TEXT), its preview (#page-preview, set in index.html: the PDF in the browser's
@@ -66,33 +66,40 @@
   const NOTE_MARK = '*';
 
   /**
-   * id of the image of the root page in index.html (a figure: sources/media/rita.jpg with Rita's name
-   * above it): shown below the menu when the site opens, until a menu label shows its text in its place
-   * (see showText); the home icon shows it again (see showRootPage).
+   * id of the slideshow in index.html, to the left of the text (PAGE_TEXT_ID): its photos (img elements)
+   * and its arrows (the buttons .page-slideshow-previous and .page-slideshow-next). It starts hidden (hidden
+   * attribute) and is only shown with the text in SLIDESHOW_TEXT.
    */
-  const PAGE_IMAGE_ID = 'page-image';
+  const PAGE_SLIDESHOW_ID = 'page-slideshow';
 
-  /** id of the home icon in index.html: a link of the top menu that goes back to the root page. */
-  const HOME_LINK_ID = 'top-menu-home';
+  /** Text shown with the slideshow (PAGE_SLIDESHOW_ID) to its left: the "who is" text (see LABEL_TEXTS). */
+  const SLIDESHOW_TEXT = 'whois';
+
+  /** Time each photo of the slideshow is shown before the next one comes by itself, in milliseconds (5 s). */
+  const SLIDESHOW_INTERVAL = 5000;
+
+  /** Class of the photo of the slideshow that is shown (styles.css: the other photos are transparent). */
+  const CURRENT_PHOTO_CLASS = 'current';
 
   /**
-   * Name of the home icon (HOME_LINK_ID) in each page language: shown when the mouse is over it (title)
-   * and read by screen readers (alt of its image). index.html has the Portuguese one.
+   * Texts of the slideshow (PAGE_SLIDESHOW_ID) in each page language: its name (aria-label, read by screen
+   * readers) and the names of its arrows (aria-label, and title: shown when the mouse is over them).
+   * index.html has the Portuguese ones.
    */
-  const HOME_TEXTS = {
-    en: 'Home',
-    fr: 'Accueil',
-    es: 'Inicio',
-    pt: 'Página inicial',
+  const SLIDESHOW_TEXTS = {
+    en: { label: 'Photos of Rita', previous: 'Previous photo', next: 'Next photo' },
+    fr: { label: 'Photos de Rita', previous: 'Photo précédente', next: 'Photo suivante' },
+    es: { label: 'Fotos de Rita', previous: 'Foto anterior', next: 'Foto siguiente' },
+    pt: { label: 'Fotografias da Rita', previous: 'Fotografia anterior', next: 'Fotografia seguinte' },
   };
 
   /**
-   * id of the video in index.html, to the left of the text (PAGE_TEXT_ID); it starts hidden (hidden
+   * id of the video in index.html, to the right of the text (PAGE_TEXT_ID); it starts hidden (hidden
    * attribute) and is only shown with the text in VIDEO_TEXT.
    */
   const PAGE_VIDEO_ID = 'page-video';
 
-  /** Text shown with the video (PAGE_VIDEO_ID) to its left: the "who is" text (see LABEL_TEXTS). */
+  /** Text shown with the video (PAGE_VIDEO_ID) to its right: the "who is" text (see LABEL_TEXTS). */
   const VIDEO_TEXT = 'whois';
 
   /**
@@ -136,20 +143,34 @@
 
   /**
    * Texts shown by the menu labels, by the position of the label in sources/labels/<language>.js:
-   * the first label shows sources/whois/<language>.js, the second sources/whatis/<language>.js and the
-   * fourth sources/docs/<language>.js. These labels are links; the other labels (null: the third, "how to
-   * help") stay plain text.
+   * the first label shows sources/whois/<language>.js ("who is"), the second sources/whatis/<language>.js
+   * ("what is"), the third sources/howhelp/<language>.js ("how to help") and the fourth
+   * sources/docs/<language>.js ("documents"). These labels are links; a label without a text here (e.g. a
+   * fifth label added to sources/labels/<language>.js) stays plain text.
    */
-  const LABEL_TEXTS = ['whois', 'whatis', null, 'docs'];
+  const LABEL_TEXTS = ['whois', 'whatis', 'howhelp', 'docs'];
+
+  /**
+   * Text shown below the menu when the site opens, before any menu label is clicked: the "who is" text
+   * (that of the first label, see LABEL_TEXTS), with the slideshow to its left (SLIDESHOW_TEXT) and the video
+   * to its right (VIDEO_TEXT).
+   */
+  const DEFAULT_TEXT = 'whois';
 
   /** Language of the page texts: "en", "fr", "es" or "pt" (see setPageLanguage). */
   let pageLanguage = DEFAULT_LANGUAGE;
 
   /**
-   * Text chosen with the menu labels ("whois", "whatis" or "docs"), or null on the root page (no label
-   * clicked yet, or the home icon clicked after it).
+   * Text shown below the menu ("whois", "whatis", "howhelp" or "docs"): DEFAULT_TEXT when the site opens,
+   * then the text of the last menu label clicked.
    */
-  let currentText = null;
+  let currentText = DEFAULT_TEXT;
+
+  /** Position of the photo shown in the slideshow: 0 for the first one (sources/media/rita.jpg). */
+  let photoIndex = 0;
+
+  /** Timer (setInterval) that shows the next photo of the slideshow; null while the slideshow is hidden. */
+  let slideshowTimer = null;
 
   /**
    * localStorage key where the chosen language (in the pop-up or with the language icons) is saved:
@@ -275,7 +296,46 @@
   }
 
   /**
-   * Shows the video (#page-video), to the left of the text, or hides it. Each time it appears it starts
+   * Shows the photo at the given position of the slideshow (#page-slideshow) in place of the one shown
+   * (CURRENT_PHOTO_CLASS; styles.css fades from one to the other): after the last photo comes the first one
+   * again, and before the first one the last one.
+   */
+  function showPhoto(index) {
+    const photos = document.getElementById(PAGE_SLIDESHOW_ID).querySelectorAll('img');
+    photoIndex = (index + photos.length) % photos.length; // e.g. -1 (before the first one): the last one
+    photos.forEach((photo, position) => {
+      photo.classList.toggle(CURRENT_PHOTO_CLASS, position === photoIndex);
+    });
+  }
+
+  /**
+   * With true, starts (again) the timer of the slideshow: from now on, the next photo comes by itself every
+   * SLIDESHOW_INTERVAL. With false, stops it.
+   */
+  function runSlideshowTimer(run) {
+    clearInterval(slideshowTimer);
+    slideshowTimer = run ? setInterval(() => showPhoto(photoIndex + 1), SLIDESHOW_INTERVAL) : null;
+  }
+
+  /**
+   * Shows the slideshow (#page-slideshow), to the left of the text, or hides it. Each time it appears it
+   * starts from the first photo, and while it is shown the next photo comes by itself every
+   * SLIDESHOW_INTERVAL (5 seconds); when it is hidden, that stops.
+   */
+  function showSlideshow(show) {
+    const slideshow = document.getElementById(PAGE_SLIDESHOW_ID);
+    if (show === !slideshow.hidden) {
+      return; // already shown (e.g. the language was changed) or already hidden: nothing to do
+    }
+    slideshow.hidden = !show;
+    if (show) {
+      showPhoto(0);
+    }
+    runSlideshowTimer(show);
+  }
+
+  /**
+   * Shows the video (#page-video), to the right of the text, or hides it. Each time it appears it starts
    * playing automatically, from the beginning and muted (browsers only let a video start by itself
    * without sound; its controls turn the sound on). When it is hidden it is paused.
    */
@@ -333,15 +393,32 @@
   }
 
   /**
-   * Shows a text below the menu (#page-text), in place of the previous text (or of the image of the root
-   * page, which is hidden): "whois", "whatis" or "docs", from sources/<text>/<language>.js in the page
-   * language. styles.css (.page-text) keeps its line breaks; its notes (lines that start with NOTE_MARK)
-   * are shown in smaller letters (fillText).
-   * The video is shown to its left only with the "who is" text (VIDEO_TEXT), and the report in the page
-   * language (its preview, or its download link) below it only with the "documents" text (REPORT_TEXT).
+   * Marks the menu label of the text shown below the menu (currentText) as the current one, and unmarks the
+   * other labels: aria-current="page" (screen readers say "current page", and styles.css keeps it
+   * underlined, as when the mouse is over it).
+   */
+  function markCurrentLabel() {
+    document.querySelectorAll('#top-menu-labels a').forEach((link) => {
+      if (link.dataset.text === currentText) {
+        link.setAttribute('aria-current', 'page');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  }
+
+  /**
+   * Shows a text below the menu (#page-text), in place of the previous text: "whois", "whatis", "howhelp"
+   * or "docs", from sources/<text>/<language>.js in the page language. styles.css (.page-text) keeps its
+   * line breaks; its notes (lines that start with NOTE_MARK) are shown in smaller letters (fillText).
+   * Its label in the menu is marked as the current one (markCurrentLabel: it stays underlined).
+   * The slideshow is shown to its left and the video to its right only with the "who is" text
+   * (SLIDESHOW_TEXT, VIDEO_TEXT), and the report in the page language (its preview, or its download link)
+   * below it only with the "documents" text (REPORT_TEXT).
    */
   function showText(text) {
     currentText = text;
+    markCurrentLabel(); // at once, so the clicked label is underlined as soon as it is clicked
     const name = text + '/' + pageLanguage;
     loadText(name)
       .then((content) => {
@@ -350,9 +427,9 @@
         }
         const element = document.getElementById(PAGE_TEXT_ID);
         fillText(element, content.trim()); // trim() drops the empty lines around the text
-        document.getElementById(PAGE_IMAGE_ID).hidden = true; // the text takes the place of the image
         element.hidden = false;
         // in the same step as the text, so that they all appear together
+        showSlideshow(text === SLIDESHOW_TEXT);
         showVideo(text === VIDEO_TEXT);
         showReport(text === REPORT_TEXT);
       })
@@ -362,27 +439,15 @@
   }
 
   /**
-   * Goes back to the root page, as when the site opens: shows the image of Rita (#page-image) in place
-   * of the text, the video and the report (its preview or its download link), which are hidden (the video
-   * is paused). Used by the home icon.
-   */
-  function showRootPage() {
-    currentText = null; // no text chosen: a text still loading is not shown, nor shown again with the language
-    document.getElementById(PAGE_TEXT_ID).hidden = true;
-    showVideo(false);
-    showReport(false);
-    document.getElementById(PAGE_IMAGE_ID).hidden = false;
-  }
-
-  /**
-   * Creates a menu link with the given label that shows a text ("whois", "whatis" or "docs") when
-   * clicked.
+   * Creates a menu link with the given label that shows a text ("whois", "whatis", "howhelp" or "docs")
+   * when clicked.
    */
   function createTextLink(label, text) {
     const link = document.createElement('a');
     link.href = '#' + PAGE_TEXT_ID; // a real link, so it can be focused and used with the keyboard (Enter)
     link.setAttribute('aria-controls', PAGE_TEXT_ID); // tells screen readers which element the link changes
     link.textContent = label; // textContent (not innerHTML), so the file cannot inject HTML
+    link.dataset.text = text; // the text it shows, to mark the link of the text shown (markCurrentLabel)
     link.addEventListener('click', (event) => {
       event.preventDefault(); // do not jump to the text nor change the page address
       showText(text);
@@ -390,7 +455,11 @@
     return link;
   }
 
-  /** Shows one menu item per label; the labels with a text in LABEL_TEXTS are links. */
+  /**
+   * Shows one menu item per label; the labels with a text in LABEL_TEXTS (all four) are links (a label
+   * without one would stay plain text), and the one of the text shown below the menu is marked as the
+   * current one (markCurrentLabel).
+   */
   function showLabels(labels) {
     const list = document.getElementById('top-menu-labels');
     const fragment = document.createDocumentFragment();
@@ -405,6 +474,7 @@
       fragment.appendChild(item);
     });
     list.replaceChildren(fragment);
+    markCurrentLabel(); // the new labels (e.g. in another language) too
   }
 
   /** Shows the menu labels in the given language (sources/labels/<language>.js). */
@@ -436,34 +506,37 @@
   }
 
   /**
-   * Shows the name of the home icon (title of the link and alt of its image) in the given language
-   * (HOME_TEXTS).
+   * Shows the name of the slideshow and the names of its arrows (aria-label, and title of the arrows) in the
+   * given language (SLIDESHOW_TEXTS).
    */
-  function translateHomeLink(language) {
-    const text = HOME_TEXTS[language];
-    if (!text) {
-      return; // no name in this language: keep the current one
+  function translateSlideshow(language) {
+    const texts = SLIDESHOW_TEXTS[language];
+    if (!texts) {
+      return; // no texts in this language: keep the current ones
     }
-    const link = document.getElementById(HOME_LINK_ID);
-    link.title = text;
-    link.querySelector('img').alt = text;
+    const slideshow = document.getElementById(PAGE_SLIDESHOW_ID);
+    slideshow.setAttribute('aria-label', texts.label);
+    const nameArrow = (arrow, name) => {
+      arrow.setAttribute('aria-label', name);
+      arrow.title = name;
+    };
+    nameArrow(slideshow.querySelector('.page-slideshow-previous'), texts.previous);
+    nameArrow(slideshow.querySelector('.page-slideshow-next'), texts.next);
   }
 
   /**
    * Shows the page in the given language ("en", "fr", "es" or "pt"): marks its icon in the top menu,
-   * translates the name of the home icon, loads the menu labels and, if a label was clicked, the text
-   * below the menu from their sources/<folder>/<language>.js files (with the "documents" text, the report
-   * in that language too: see showText).
+   * translates the texts of the slideshow, loads the menu labels and the text below the menu (currentText:
+   * DEFAULT_TEXT when the site opens) from their sources/<folder>/<language>.js files (with the "documents"
+   * text, the report in that language too: see showText).
    */
   function setPageLanguage(language) {
     pageLanguage = language;
     document.documentElement.lang = language; // <html lang>: screen readers read the page in this language
     markLanguageIcon(language);
-    translateHomeLink(language);
+    translateSlideshow(language);
     loadLabels(language);
-    if (currentText) {
-      showText(currentText);
-    }
+    showText(currentText);
   }
 
   /**
@@ -576,16 +649,21 @@
   }
 
   /**
-   * Makes the home icon of the top menu (#top-menu-home in index.html) go back to the root page
-   * (showRootPage) without reloading the page.
+   * Makes the arrows of the slideshow (#page-slideshow in index.html) work: the left one shows the previous
+   * photo and the right one the next photo. The timer starts again from the click, so the chosen photo is
+   * shown for the whole SLIDESHOW_INTERVAL before the next one comes by itself.
    */
-  function setUpHomeLink() {
-    document.getElementById(HOME_LINK_ID).addEventListener('click', (event) => {
-      event.preventDefault(); // do not load index.html again: the root page is shown at once
-      showRootPage();
-    });
+  function setUpSlideshow() {
+    const slideshow = document.getElementById(PAGE_SLIDESHOW_ID);
+    const go = (step) => {
+      showPhoto(photoIndex + step);
+      runSlideshowTimer(true);
+    };
+    slideshow.querySelector('.page-slideshow-previous').addEventListener('click', () => go(-1));
+    slideshow.querySelector('.page-slideshow-next').addEventListener('click', () => go(1));
   }
 
+  // The page opens with the "who is" text below the menu (DEFAULT_TEXT, shown by setPageLanguage).
   // If a language is saved in localStorage (chosen before in the pop-up or with the language icons),
   // the page opens in it and the pop-up is not shown.
   // Otherwise the page opens in Portuguese and the pop-up opens with the language of the visitor's
@@ -593,7 +671,7 @@
   // as soon as the country is known (usually a fraction of a second; at most about 3 s if the services
   // do not answer); but not if a language icon was clicked meanwhile, as that already saved a language.
   setUpLanguageIcons();
-  setUpHomeLink();
+  setUpSlideshow();
   const savedLanguage = getSavedLanguage();
   setPageLanguage(savedLanguage || DEFAULT_LANGUAGE);
   if (!savedLanguage) {
