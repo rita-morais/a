@@ -11,9 +11,37 @@
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  /* Poppins (@font-face below); the other fonts only while it is loading, or for a letter it does not have */
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   background: var(--bg);
   color: var(--text);
+}
+
+/* Poppins, the font of all the texts of the site (set on body, the other elements inherit it): the top menu
+   labels, the text below them and its notes, the download link of the report and the language pop-up (its
+   label, dropdown and button: they get it with "font: inherit", below). Files in the project (not loaded from
+   Google Fonts), so it also works offline and with index.html opened directly from disk (file://), and the
+   visitors' IP addresses are not sent to Google; url() is relative to this file, like the background image
+   below. Two weights: Regular (400: the notes and the dropdown of the pop-up) and SemiBold (600: the labels,
+   the texts, the download link, and the label and button of the pop-up); a text in another weight is shown
+   in the nearest of the two. Only the Latin letters (with all the accents, ç, ñ, ¿, ¡... of the texts in
+   Portuguese, English, French and Spanish); a letter they do not have is shown in the next font of body.
+   Free font: SIL Open Font License (sources/fonts/OFL.txt, keep it next to the font files).
+   font-display: swap: while the font is loading, the texts are shown in the next font of body, not hidden. */
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("sources/fonts/poppins-400-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("sources/fonts/poppins-600-latin.woff2") format("woff2");
 }
 
 /* Background image: fixed in the window, so it always fills it, also while a long text is scrolled
@@ -66,11 +94,12 @@ body {
   padding: 20px 20px 0;
 }
 
-/* Windows narrower than 1100px: no room for the centred panel with the width of the icons on both sides
-   (the widest panel, in French, is about 720px; with 2 x 126px for the icons, the gaps and the margins it
-   needs about 1050px; increase 1100px if labels are added or get longer). The icons go on a line above
-   the panel, both centred (if the labels still do not fit, they wrap onto more lines inside the panel). */
-@media (max-width: 1099px) {
+/* Windows narrower than 1150px: no room for the centred panel with the width of the icons on both sides
+   (the widest panel, in French, is about 795px with the labels in Poppins; with 2 x 126px for the icons, the
+   gaps and the margins it needs about 1120px, and up to 17px more for the vertical scrollbar; increase 1150px
+   if labels are added or get longer, or if their font changes). The icons go on a line above the panel,
+   both centred (if the labels still do not fit, they wrap onto more lines inside the panel). */
+@media (max-width: 1149px) {
   .top-menu {
     display: flex;
     flex-direction: column;
@@ -154,16 +183,20 @@ body {
 /* Content below the top menu (index.html .page-content), 50px below the top menu labels: the text of the
    clicked menu label (.page-text; when the site opens, the "who is" text, that of the first label),
    centred horizontally (like the menu labels), with, only with the "who is" text, the slideshow of
-   photos (.page-slideshow) to its left and the video (.page-video) to its right, each 80px from it (the
-   slideshow, the text and the video are aligned at the top), and, only with the "documents" text, the preview
-   of the report (.page-preview) below it, in a second row (in browsers that cannot show it, the download link
-   of the report, .page-download, in its place).
+   photos (.page-slideshow) to its left and the video (.page-video) to its right, each 40px from it (the
+   slideshow, the text and the video are aligned at the top), only with the "how to help" text, the GoFundMe
+   image (.page-gofundme) above it, and, only with the "documents" text, the preview of the report
+   (.page-preview) below it (in browsers that cannot show it, the download link of the report,
+   .page-download, in its place).
+   Rows (grid-row): the GoFundMe image in the first one (with the other texts it is empty, so 0px high), the
+   text in the second one, with the slideshow and the video, and the preview (or the download link) in the
+   third one.
    A grid of 3 columns, as in the top menu: the text (or the download link) in the middle one, as wide as
    its content (the preview, wider, goes across the 3 columns); the first and the last are equally wide
    (1fr), so the middle one is in the centre of the page, the slideshow is at the right end of the first one
    and the video at the left end of the last one, next to the text. On windows too narrow for that (the
-   first column needs room for the slideshow and its 80px), the text moves to the right only as much as
-   needed (the last column gets narrower, but keeps room for the video and its 80px).
+   first column needs room for the slideshow and its 40px), the text moves to the right only as much as
+   needed (the last column gets narrower, but keeps room for the video and its 40px).
    They stay at least 20px from the window edges (the text panel gets narrower and its longer lines wrap;
    the preview stays 200px from them); 40px of space below them when the page is scrolled to the end, so
    they do not touch the window's bottom edge.
@@ -176,23 +209,23 @@ body {
   margin: 50px 20px 40px;
 }
 
-/* Slideshow of photos of Rita (index.html #page-slideshow: sources/media/rita.jpg, rita_2.jpg and rita_3.jpg,
-   square photos of 1080x1080 pixels), to the left of the "who is" text: at the right end of the first column
-   of .page-content, 80px from the text (in the middle column), in the same row. Square: 480px wide, or less if
-   60% of the window height or 30% of its width is less (so that it fits on the screen below the menu, and
-   leaves room for the text and the video next to it on narrower windows; on windows narrower than 1200px,
-   where the video is below the text, it can be 40% of the width, and on phones, where it is above the text,
-   it is not limited by the width: @media rules below). Same rounded corners as the panels. app.js shows it
-   only with the "who is" text.
+/* Slideshow of photos of Rita (index.html #page-slideshow: sources/media/rita.jpg and rita_2.jpg to rita_6.jpg,
+   square photos of 1080x1080 pixels, except rita_2.jpg, of 1080x904: see .page-slideshow img), to the left
+   of the "who is" text: at the right end of the first column of .page-content, 40px from the text (in the
+   middle column), in the same row. Square: 480px wide, or less if 60% of the window height or 30% of its
+   width is less (so that it fits on the screen below the menu, and leaves room for the text and the video
+   next to it on narrower windows; on windows narrower than 1200px, where the video is below the text, it can
+   be 40% of the width, and on phones, where it is above the text, it is not limited by the width: @media
+   rules below). Same rounded corners as the panels. app.js shows it only with the "who is" text.
    Do not set "display" here: it would override the hidden attribute. */
 .page-slideshow {
   position: relative;            /* the photos and the arrows are placed in it, on top of each other */
-  grid-row: 1;                   /* in the same row as the text */
+  grid-row: 2;                   /* in the same row as the text */
   grid-column: 1;
   justify-self: end;             /* at the right end of the column, next to the text */
   width: min(480px, 60vh, 30vw); /* vh / vw: browser (viewport) height / width */
   aspect-ratio: 1;               /* square, like the photos: as high as it is wide */
-  margin-right: 80px;            /* between the slideshow and the text (none on phones: @media rule below) */
+  margin-right: 40px;            /* between the slideshow and the text (none on phones: @media rule below) */
   border-radius: 12px;
   overflow: hidden;              /* the photos get the rounded corners */
 }
@@ -206,7 +239,8 @@ body {
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover; /* a photo that is not square would be cut to fill the square, not stretched */
+  object-fit: cover; /* a photo that is not square (rita_2.jpg) is cut to fill the square, not stretched:
+                        the same on both sides (or at the top and bottom, for a portrait photo) */
   opacity: 0;
   transition: opacity 0.8s ease-in-out;
 }
@@ -265,7 +299,7 @@ body {
 }
 
 /* Video (index.html #page-video, sources/media/video.mp4), to the right of the "who is" text: at the left end
-   of the last column of .page-content, 80px from the text (in the middle column), in the same row (the
+   of the last column of .page-content, 40px from the text (in the middle column), in the same row (the
    slideshow is on the other side of the text). 480px high, or less if 60% of the window height or 35% of its
    width is less (so that it fits on the screen below the menu, and leaves room for the text next to it on
    narrower windows; on windows narrower than 1200px it is below the text: @media rules below). As wide as the
@@ -275,20 +309,39 @@ body {
    it (and starts it) only with the "who is" text.
    Do not set "display" here: it would override the hidden attribute. */
 .page-video {
-  grid-row: 1;                    /* in the same row as the text */
+  grid-row: 2;                    /* in the same row as the text */
   grid-column: 3;
   justify-self: start;            /* at the left end of the column, next to the text */
   height: min(480px, 60vh, 35vw); /* vh / vw: browser (viewport) height / width */
   aspect-ratio: 9 / 16;           /* the proportions of the video: its width follows its height */
-  margin-left: 80px;              /* between the text and the video */
+  margin-left: 40px;              /* between the text and the video */
+  border-radius: 12px;
+}
+
+/* GoFundMe image (index.html #page-gofundme: sources/media/gofundme.jpg, the GoFundMe logo, 1224x612 pixels),
+   above the "how to help" text: in the first row of .page-content, in the middle column like the text,
+   centred, 40px above the text (as the slideshow and the video from the "who is" text). 300px wide and
+   150px high (the proportions of the image, 2:1, given by its width and height in index.html), or narrower
+   (and lower) if the window is too narrow. Same rounded corners as the panels. app.js shows it only with
+   the "how to help" text.
+   Do not set "display" here: it would override the hidden attribute. */
+.page-gofundme {
+  grid-row: 1;          /* the row above the text (without the image it is empty: 0px high) */
+  grid-column: 2;       /* middle column of .page-content, like the text */
+  justify-self: center; /* centred above the text */
+  width: 300px;
+  max-width: 100%;      /* never wider than the column (on narrow windows) */
+  height: auto;         /* the proportions of the image, from its width and height in index.html */
+  margin-bottom: 40px;  /* between the image and the text (on phones the 40px gap: @media rule below) */
   border-radius: 12px;
 }
 
 /* Text of the clicked label ("who is", "what is", "how to help" or "documents"; when the site opens, "who
    is"), in white (same look as the labels), on the same panel as the labels (.panel: translucent grey,
    blurring the image behind it), in the middle column of .page-content: centred on the page, like the menu
-   labels (the "who is" text with the slideshow to its left and the video to its right, the "documents" text
-   with the preview of the report below it; the "what is" and "how to help" texts alone).
+   labels (the "who is" text with the slideshow to its left and the video to its right, the "how to help"
+   text with the GoFundMe image above it, the "documents" text with the preview of the report below it; the
+   "what is" text alone).
    The panel is as wide as the text, but no wider than the room left for it in .page-content (longer lines
    wrap).
    white-space: pre-line keeps the line breaks of the text file.
@@ -296,7 +349,7 @@ body {
    It starts hidden (hidden attribute in index.html) until app.js has loaded it.
    Do not set "display" here: it would override the hidden attribute. */
 .page-text {
-  grid-row: 1;          /* in the same row as the slideshow and the video */
+  grid-row: 2;          /* in the same row as the slideshow and the video, below the GoFundMe image */
   grid-column: 2;       /* middle column of .page-content: centred on the page */
   justify-self: center; /* as wide as the text, even if the download link below it were wider */
   margin: 0;            /* no default paragraph margins: .page-content places it */
@@ -330,7 +383,7 @@ body {
    like the menu labels that are links. app.js shows it only with the "documents" text, in those browsers.
    Do not set "display" here: it would override the hidden attribute. */
 .page-download {
-  grid-row: 2;          /* the row below the text */
+  grid-row: 3;          /* the row below the text */
   grid-column: 2;       /* middle column of .page-content, like the text */
   justify-self: center; /* as wide as its content (not as the column), centred below the text */
   margin-top: 16px;     /* between the text and the link (on phones too: @media rule below) */
@@ -365,7 +418,7 @@ body {
    its place).
    Do not set "display" here: it would override the hidden attribute. */
 .page-preview {
-  grid-row: 2;               /* the row below the text */
+  grid-row: 3;               /* the row below the text */
   grid-column: 1 / -1;       /* across the 3 columns: wider than the text, but still centred on the page */
   justify-self: center;
   width: calc(100% - 360px); /* 100%: .page-content, i.e. the window minus its 20px margins; minus 2 x 180px:
@@ -377,32 +430,32 @@ body {
 }
 
 /* Windows from 601px to 1199px wide: no room for the text between the slideshow and the video, so the video
-   goes below the text, 40px from it, centred under it (in the middle column, in the second row), and the
-   slideshow stays to the left of both (across the 2 rows, so the video starts right below the text, not below
-   the slideshow). With the video no longer next to the text, the slideshow can be 40% of the window width;
+   goes below the text, 40px from it, centred under it (in the middle column, in the row below the text), and
+   the slideshow stays to the left of both (across their 2 rows, so the video starts right below the text, not
+   below the slideshow). With the video no longer next to the text, the slideshow can be 40% of the window width;
    the video is at most 60% of the window width high, so it is never wider than the middle column (even with
    the vertical scrollbar, which narrows the page but not the window width used by vw). */
 @media (min-width: 601px) and (max-width: 1199px) {
   .page-slideshow {
-    grid-row: 1 / span 2;          /* next to the text and to the video below it */
+    grid-row: 2 / span 2;          /* next to the text and to the video below it */
     width: min(480px, 60vh, 40vw);
   }
 
   .page-video {
-    grid-row: 2;                   /* the row below the text */
+    grid-row: 3;                   /* the row below the text */
     grid-column: 2;                /* the middle column, like the text */
     justify-self: center;          /* centred under the text */
     height: min(480px, 60vh, 60vw);
-    margin: 40px 0 0;              /* 40px below the text (instead of 80px to its right) */
+    margin: 40px 0 0;              /* 40px below the text (instead of to its right), as next to it */
   }
 }
 
 /* Narrow windows (phones, up to 600px wide): no room for the slideshow and the video next to the text, so
-   .page-content is a column instead of the grid: the slideshow above the text and the video below it, all
-   centred horizontally (align-items: center below) and 40px apart (less than the 80px side by side, so they
-   do not take too much of the screen height); the preview of the report 32px below the text (its download
-   link 16px), as on wider windows, the preview as wide as the window minus the 20px margins of
-   .page-content (with 200px on each side it would be too narrow). */
+   .page-content is a column instead of the grid (in the order of index.html): the slideshow above the text
+   and the video below it (the GoFundMe image above the text too, as on wider windows), all centred
+   horizontally (align-items: center below) and 40px apart (as side by side on wider windows); the preview of
+   the report 32px below the text (its download link 16px), as on wider windows, the preview as wide as the
+   window minus the 20px margins of .page-content (with 200px on each side it would be too narrow). */
 @media (max-width: 600px) {
   .page-content {
     display: flex;
@@ -421,6 +474,10 @@ body {
     height: min(480px, 60vh); /* not limited by the window width: here it is below the text */
     max-width: 100%;          /* never wider than the window (minus the 20px margins) */
     margin-left: 0;           /* the 40px gap above separates it from the text */
+  }
+
+  .page-gofundme {
+    margin-bottom: 0;         /* the 40px gap below separates it from the text */
   }
 
   .page-download {
@@ -458,8 +515,9 @@ body {
   text-align: center;
 }
 
-/* The label (its text changes with the selected language) always has room for 2 lines, so the pop-up
-   does not change size and move when the text goes from 1 to 2 lines; a 1-line text is centred vertically. */
+/* The label (its text changes with the selected language) always has room for 2 lines (3 on small phones:
+   @media rule below), so the pop-up does not change size and move when the text of another language has more
+   lines; a shorter text is centred vertically. */
 .language-dialog label {
   display: flex;
   align-items: center;
@@ -469,11 +527,20 @@ body {
   font-weight: 600;
 }
 
+/* Windows narrower than 360px (small phones), where the pop-up is narrower: in Poppins the French label (the
+   longest) takes 3 lines on windows narrower than about 345px (the English one below about 296px), so there
+   the label always has room for 3 lines. From 360px up, all of them fit in 2. */
+@media (max-width: 359px) {
+  .language-dialog label {
+    min-height: 4.2em; /* 3 lines of line-height 1.4 */
+  }
+}
+
 .language-dialog select,
 .language-dialog form > button {
   padding: 8px 12px;
   border-radius: 6px;
-  font: inherit; /* form controls do not use the page font by default */
+  font: inherit; /* form controls do not use the page font (Poppins, body) by default */
 }
 
 .language-dialog select {

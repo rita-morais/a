@@ -10,7 +10,9 @@
 <body>
   <!-- The texts are in the language chosen in the language pop-up or with the language icons of the
        top menu (saved in localStorage), or in Portuguese: app.js loads them from
-       sources/<folder>/<language>.js (en, fr, es or pt) and sets the lang attribute of <html> to that language. -->
+       sources/<folder>/<language>.js (en, fr, es or pt) and sets the lang attribute of <html> to that language.
+       All the texts (menu labels, texts below the menu, download link, language pop-up) are in the Poppins
+       font, whose files are in sources/fonts (set in styles.css). -->
 
   <!-- Top menu, styled in styles.css: the labels on a panel, centred on the page at the top, and, to their
        left, the language icons; on narrower windows the icons go on a line above the panel, which stays
@@ -44,10 +46,12 @@
        clicked menu label ("who is", "what is", "how to help" or "documents"; when the site opens, the "who is"
        text, that of the first label), centred horizontally (like the menu labels), with, only for the "who is"
        text, a slideshow of photos of Rita to its left and a video to its right (both aligned at the top with
-       the text; on windows narrower than 1200px the video goes below the text) and, only for the "documents"
+       the text; on windows narrower than 1200px the video goes below the text), only for the "how to help"
+       text, the GoFundMe image above it, and, only for the "documents"
        text, a preview of the report below it, as wide as the window minus 200px on each side. On narrow
        windows (phones) the slideshow goes above the text and the video below it.
-       Slideshow (sources/media/rita.jpg, rita_2.jpg and rita_3.jpg, square photos): one photo at a time,
+       Slideshow (the photos below, in this order: sources/media/rita.jpg and rita_2.jpg to rita_6.jpg, square
+       photos, except rita_2.jpg, of 1080x904 pixels, cut at both sides by styles.css): one photo at a time,
        shown only with the "who is" text. app.js shows it when the site opens and when the first menu label is
        clicked, starting from the first photo, and hides it when another label is clicked. While it is shown,
        the next photo comes by itself every 5 seconds (after the last one, the first one again; styles.css
@@ -59,7 +63,9 @@
        to the page language (SLIDESHOW_TEXTS in app.js): the ones below are the Portuguese ones. Each arrow is
        drawn in SVG, in the colour of the button text (aria-hidden: screen readers only read the name of the
        button). width and height are the photos' size in pixels (styles.css sets the size they are shown at).
-       It starts hidden (hidden attribute).
+       It starts hidden (hidden attribute). To add a photo: put it in sources/media and add an img line like
+       the others, with its size in pixels, after the last one and before the arrows (after them it would cover
+       them); app.js shows all the photos of the slideshow, in the order of the lines.
        Video (sources/media/video.mp4, a portrait video of 576x1024 pixels: H.264 with AAC sound in an MP4
        file, which all browsers can play, with its index at the start of the file, so it starts playing while
        the rest is still loading; to put another video in its place, convert it the same way, e.g. with ffmpeg:
@@ -71,6 +77,10 @@
        not in full screen. preload="metadata": until it plays, the browser only loads the start of the file
        (its size and duration). styles.css gives it the proportions of the video (9:16), so the text next to it
        does not move when the video is loaded. It starts hidden (hidden attribute).
+       GoFundMe image (sources/media/gofundme.jpg, the GoFundMe logo, 1224x612 pixels: width and height, as
+       for the photos; styles.css sets the size it is shown at): shown only with the "how to help" text, above
+       it. app.js shows it when the third menu label is clicked and hides it when another label is clicked.
+       alt: the name in the logo, the same in all the languages. It starts hidden (hidden attribute).
        Text of the clicked label ("who is", "what is", "how to help" or "documents"): on the same panel as the
        labels (class "panel": translucent grey, blurring the image behind it), centred. app.js puts it here in
        place of the previous text (its line breaks are kept; its lines that start with an asterisk, e.g.
@@ -99,11 +109,15 @@
   <div class="page-content">
     <div id="page-slideshow" class="page-slideshow" role="group" aria-label="Fotografias da Rita" hidden>
       <img src="sources/media/rita.jpg" width="1080" height="1080" alt="">
-      <img src="sources/media/rita_2.jpg" width="1080" height="1080" alt="">
+      <img src="sources/media/rita_2.jpg" width="1080" height="904" alt="">
       <img src="sources/media/rita_3.jpg" width="1080" height="1080" alt="">
+      <img src="sources/media/rita_4.jpg" width="1080" height="1080" alt="">
+      <img src="sources/media/rita_5.jpg" width="1080" height="1080" alt="">
+      <img src="sources/media/rita_6.jpg" width="1080" height="1080" alt="">
       <button type="button" class="page-slideshow-previous" aria-label="Fotografia anterior" title="Fotografia anterior"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
       <button type="button" class="page-slideshow-next" aria-label="Fotografia seguinte" title="Fotografia seguinte"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
+    <img id="page-gofundme" class="page-gofundme" src="sources/media/gofundme.jpg" width="1224" height="612" alt="GoFundMe" hidden>
     <p id="page-text" class="page-text panel" hidden></p>
     <video id="page-video" class="page-video" src="sources/media/video.mp4" muted playsinline controls preload="metadata" hidden></video>
     <a id="page-download" class="page-download panel" href="sources/docs/relatorio_pt.pdf" download type="application/pdf" hreflang="pt" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span>relatorio_pt.pdf</span></a>

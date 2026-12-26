@@ -13,16 +13,19 @@
  *   text is shown (DEFAULT_TEXT), as if the first label had been clicked. The label of the text shown is
  *   marked as the current one (aria-current="page"; styles.css keeps it underlined). The lines of these
  *   texts that start with an asterisk (*) are notes, shown in smaller letters (NOTE_MARK).
- * Slideshow (#page-slideshow, set in index.html): photos of Rita (sources/media/rita.jpg, rita_2.jpg and
- *   rita_3.jpg), one at a time, shown to the left of the text, only with the "who is" text (SLIDESHOW_TEXT),
- *   so also when the site opens. Each time it appears it starts from the first photo; while it is shown, the
- *   next photo comes by itself every 5 seconds (SLIDESHOW_INTERVAL; after the last one, the first one
- *   again), and its arrows show the previous or the next photo (the 5 seconds then count from the click).
- *   Its name and the names of its arrows are in the page language (SLIDESHOW_TEXTS).
+ * Slideshow (#page-slideshow, set in index.html): photos of Rita (its img elements, in their order:
+ *   sources/media/rita.jpg and rita_2.jpg to rita_6.jpg), one at a time, shown to the left of the text, only
+ *   with the "who is" text (SLIDESHOW_TEXT), so also when the site opens. Each time it appears it starts from
+ *   the first photo; while it is shown, the next photo comes by itself every 5 seconds (SLIDESHOW_INTERVAL;
+ *   after the last one, the first one again), and its arrows show the previous or the next photo (the 5
+ *   seconds then count from the click). Its name and the names of its arrows are in the page language
+ *   (SLIDESHOW_TEXTS).
  * Video (#page-video, sources/media/video.mp4, set in index.html): shown to the right of the text, only
  *   with the "who is" text (VIDEO_TEXT), so also when the site opens (the slideshow on the other side of the
  *   text). Each time it appears it starts playing automatically, from the beginning and muted (browsers only
  *   let a video start by itself without sound; its controls turn the sound on); it is paused when it is hidden.
+ * GoFundMe image (#page-gofundme, sources/media/gofundme.jpg, set in index.html): shown above the text, only
+ *   with the "how to help" text (GOFUNDME_TEXT).
  * Report (sources/docs/relatorio_<language>.pdf, in the page language: the original report in Portuguese,
  *   relatorio_pt.pdf, or its translation into English, French or Spanish; see getReportUrl): only with the
  *   "documents" text (REPORT_TEXT), its preview (#page-preview, set in index.html: the PDF in the browser's
@@ -101,6 +104,15 @@
 
   /** Text shown with the video (PAGE_VIDEO_ID) to its right: the "who is" text (see LABEL_TEXTS). */
   const VIDEO_TEXT = 'whois';
+
+  /**
+   * id of the GoFundMe image in index.html (sources/media/gofundme.jpg), above the text (PAGE_TEXT_ID); it
+   * starts hidden (hidden attribute) and is only shown with the text in GOFUNDME_TEXT.
+   */
+  const PAGE_GOFUNDME_ID = 'page-gofundme';
+
+  /** Text shown with the GoFundMe image (PAGE_GOFUNDME_ID) above it: the "how to help" text (see LABEL_TEXTS). */
+  const GOFUNDME_TEXT = 'howhelp';
 
   /**
    * id of the download link of the report in index.html, below the text (PAGE_TEXT_ID); showReport points
@@ -413,8 +425,9 @@
    * line breaks; its notes (lines that start with NOTE_MARK) are shown in smaller letters (fillText).
    * Its label in the menu is marked as the current one (markCurrentLabel: it stays underlined).
    * The slideshow is shown to its left and the video to its right only with the "who is" text
-   * (SLIDESHOW_TEXT, VIDEO_TEXT), and the report in the page language (its preview, or its download link)
-   * below it only with the "documents" text (REPORT_TEXT).
+   * (SLIDESHOW_TEXT, VIDEO_TEXT), the GoFundMe image above it only with the "how to help" text
+   * (GOFUNDME_TEXT), and the report in the page language (its preview, or its download link) below it only
+   * with the "documents" text (REPORT_TEXT).
    */
   function showText(text) {
     currentText = text;
@@ -431,6 +444,7 @@
         // in the same step as the text, so that they all appear together
         showSlideshow(text === SLIDESHOW_TEXT);
         showVideo(text === VIDEO_TEXT);
+        document.getElementById(PAGE_GOFUNDME_ID).hidden = text !== GOFUNDME_TEXT;
         showReport(text === REPORT_TEXT);
       })
       .catch((error) => {

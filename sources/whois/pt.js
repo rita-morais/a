@@ -1,6 +1,6 @@
 /*
  * "Who is" text in Portuguese, shown centred 50px below the top menu labels, with the slideshow of
- * photos of Rita (sources/media/rita.jpg, rita_2.jpg and rita_3.jpg) to its left and the video
+ * photos of Rita (sources/media/rita.jpg and rita_2.jpg to rita_6.jpg) to its left and the video
  * (sources/media/video.mp4) to its right, when the site opens and when the first label is clicked (the
  * second label shows the "what is" text, sources/whatis/pt.js, in its place, without the slideshow and the
  * video).
