@@ -7,13 +7,15 @@
  * text between the two backticks (`); the line breaks are kept.
  * Do not use the backtick character (`) inside the text.
  * A line that starts with an asterisk (*) is a note, shown in smaller letters.
+ * \n at the end of a line (as in pt.js) adds an empty line after it, between two paragraphs.
  *
  * This is a .js file (not .txt) because browsers block reading .txt files from a page
  * opened directly from disk (file://), but they do load .js files.
  */
 window.RITA_TEXTS = window.RITA_TEXTS || {};
 window.RITA_TEXTS['whois/fr'] = `
-Bonjour ! Je suis Rita Margarida de Jesus Morais.
-Je suis psychologue chercheuse, profession que j'exerce depuis mon doctorat.
-Voici ma bio.
+Rita Morais a 38 ans et elle est la mère de deux magnifiques petites filles, qui sont au centre de son cœur. :-)\n
+Elle est docteure en psychologie et travaille dans le domaine de la recherche.
+Au cours de sa carrière, elle a publié plusieurs articles scientifiques (papers) qui ont aidé de nombreuses personnes.\n
+Aujourd'hui, c'est elle qui a besoin d'un peu de votre aide.
 `;

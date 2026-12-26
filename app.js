@@ -24,8 +24,9 @@
  *   with the "who is" text (VIDEO_TEXT), so also when the site opens (the slideshow on the other side of the
  *   text). Each time it appears it starts playing automatically, from the beginning and muted (browsers only
  *   let a video start by itself without sound; its controls turn the sound on); it is paused when it is hidden.
- * GoFundMe image (#page-gofundme, sources/media/gofundme.jpg, set in index.html): shown above the text, with
- *   all the texts, always in the same place (this script does not change it).
+ * GoFundMe image (#page-gofundme, sources/media/gofundme.jpg, set in index.html): a link to the campaign page
+ *   on GoFundMe (opened in a new tab), shown above the text, with all the texts, always in the same place (this
+ *   script does not change it).
  * Report (sources/docs/relatorio_<language>.pdf, in the page language: the original report in Portuguese,
  *   relatorio_pt.pdf, or its translation into English, French or Spanish; see getReportUrl): only with the
  *   "documents" text (REPORT_TEXT), its preview (#page-preview, set in index.html: the PDF in the browser's

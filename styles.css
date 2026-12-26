@@ -318,21 +318,33 @@ body {
   border-radius: 12px;
 }
 
-/* GoFundMe image (index.html #page-gofundme: sources/media/gofundme.jpg, the GoFundMe logo, 1224x612 pixels),
-   above the text, with all the texts, in the same place: in the first row of .page-content (at its top, 50px
-   below the menu labels), in the middle column like the text, centred, 40px above the text (as the slideshow
-   and the video from the "who is" text). 300px wide and 150px high (the proportions of the image, 2:1, given
-   by its width and height in index.html), or narrower (and lower) if the window is too narrow. Same rounded
-   corners as the panels. */
+/* GoFundMe image (index.html #page-gofundme: a link to the campaign page on GoFundMe, with the image
+   sources/media/gofundme.jpg, the GoFundMe logo, 1224x612 pixels, inside it), above the text, with all the
+   texts, in the same place: in the first row of .page-content (at its top, 50px below the menu labels), in
+   the middle column like the text, centred, 40px above the text (as the slideshow and the video from the
+   "who is" text). 300px wide and 150px high (the proportions of the image, 2:1, given by its width and height
+   in index.html), or narrower (and lower) if the window is too narrow. Same rounded corners as the panels.
+   The link is placed here and the image fills it, so what can be clicked (and the keyboard focus outline
+   around it) is exactly the image. */
 .page-gofundme {
   grid-row: 1;          /* the first row, above the text (and above the slideshow and the video) */
   grid-column: 2;       /* middle column of .page-content, like the text */
   justify-self: center; /* centred above the text */
   width: 300px;
   max-width: 100%;      /* never wider than the column (on narrow windows) */
-  height: auto;         /* the proportions of the image, from its width and height in index.html */
   margin-bottom: 40px;  /* between the image and the text (on phones the 40px gap: @media rule below) */
-  border-radius: 12px;
+  border-radius: 12px;  /* the keyboard focus outline follows the rounded corners of the image */
+}
+
+.page-gofundme:focus-visible {
+  outline-offset: 3px;  /* keyboard focus outline a little away from the image, as on the language icons */
+}
+
+.page-gofundme img {
+  display: block;         /* no space below the image (an image in a line of text sits on the text baseline) */
+  width: 100%;            /* as wide as the link */
+  height: auto;           /* the proportions of the image, from its width and height in index.html */
+  border-radius: inherit; /* the rounded corners of the link */
 }
 
 /* Text of the clicked label ("who is", "what is", "how to help" or "documents"; when the site opens, "who

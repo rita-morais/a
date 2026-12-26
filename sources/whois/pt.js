@@ -15,7 +15,8 @@
  */
 window.RITA_TEXTS = window.RITA_TEXTS || {};
 window.RITA_TEXTS['whois/pt'] = `
-Olá! Eu sou a Rita Margarida de Jesus Morais.
-Sou psicóloga investigadora, profissão que exerci deste o meu doutoramento.
-Aqui fica a minha bio.
+A Rita Morais tem 38 anos e é mãe de duas lindas meninas, que são o centro do seu coração. :-)\n
+É doutorada em Psicologia e trabalha na área da investigação.
+Ao longo da sua carreira, publicou vários artigos científicos (papers) que têm ajudado muitas pessoas.\n
+Agora, é ela quem precisa de um pouco da vossa ajuda.
 `;

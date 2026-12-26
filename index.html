@@ -52,9 +52,12 @@
        above the text (below the GoFundMe image) and the video below it.
        GoFundMe image (sources/media/gofundme.jpg, the GoFundMe logo, 1224x612 pixels: width and height, as
        for the photos below; styles.css sets the size it is shown at): always shown, in the same place with all
-       the texts, above them (app.js does not change it). It is the first element here so that on phones, where
-       they are shown in the order of the lines below, it is at the top there too, above the slideshow (on
-       wider windows styles.css places each one). alt: the name in the logo, the same in all the languages.
+       the texts, above them (app.js does not change it). It is a link to the campaign page on GoFundMe, opened
+       in a new tab (target="_blank"), so the site stays open in this one (rel="noopener": that page gets no
+       access to this one). It is the first element here so that on phones, where they are shown in the order
+       of the lines below, it is at the top there too, above the slideshow (on wider windows styles.css places
+       each one). alt: the name in the logo, the same in all the languages; screen readers read it as the name
+       of the link.
        Slideshow (the photos below, in this order: sources/media/rita.jpg and rita_2.jpg to rita_6.jpg, square
        photos, except rita_2.jpg, of 1080x904 pixels, cut at both sides by styles.css): one photo at a time,
        shown only with the "who is" text. app.js shows it when the site opens and when the first menu label is
@@ -110,7 +113,7 @@
        zoom can still be changed, and the side panel opened, in the viewer. aria-labelledby: screen readers
        name it with the "documents" text above (in the page language). It starts hidden (hidden attribute). -->
   <div class="page-content">
-    <img id="page-gofundme" class="page-gofundme" src="sources/media/gofundme.jpg" width="1224" height="612" alt="GoFundMe">
+    <a id="page-gofundme" class="page-gofundme" href="https://www.gofundme.com/f/vacina-para-glioblastoma-glioblastoma-vaccine" target="_blank" rel="noopener"><img src="sources/media/gofundme.jpg" width="1224" height="612" alt="GoFundMe"></a>
     <div id="page-slideshow" class="page-slideshow" role="group" aria-label="Fotografias da Rita" hidden>
       <img src="sources/media/rita.jpg" width="1080" height="1080" alt="">
       <img src="sources/media/rita_2.jpg" width="1080" height="904" alt="">
